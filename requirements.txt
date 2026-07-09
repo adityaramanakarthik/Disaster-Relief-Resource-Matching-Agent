@@ -1,0 +1,16 @@
+# Combined dependencies for DRA_1 (Streamlit) + DRA_2 (Flask) + landing launcher
+# Prefer installing into a single root venv for the unified demo.
+
+# DRA_1 — conversational agent (individuals)
+crewai>=0.80.0
+streamlit>=1.36.0
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+pypdf>=4.2.0
+numpy>=1.26.0
+
+# DRA_2 — operations portal (organizations)
+pytest>=8.0.0
+pydantic>=2.7.0
+requests>=2.31.0
+flask>=3.0.0

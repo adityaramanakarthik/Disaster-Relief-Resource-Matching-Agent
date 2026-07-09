@@ -1,0 +1,74 @@
+hub_id,name,type,parent_hub_id,lat,lon,address,capacity,status,contact,email
+H001,Central Relief Camp - Rishikesh,super_stockist,,30.0869,78.2676,NH-7 Bypass Rishikesh Uttarakhand,5000,active,9549284037,Rescue@NGO.com
+H002,District Warehouse - Dehradun,super_stockist,,30.3165,78.0322,Clement Town Dehradun,8000,active,9549284037,Rescue@NGO.com
+H003,Regional Stockpile - Haridwar,super_stockist,,29.9457,78.1642,SIDCUL Haridwar,6000,active,9549284037,Rescue@NGO.com
+H004,State Disaster Response Depot - Roorkee,super_stockist,,29.8543,77.8880,IIT Roorkee Campus Road,7000,active,9549284037,Rescue@NGO.com
+H005,Army Relief Base - Dehradun Cantt,super_stockist,,30.3480,78.0500,Garhi Cantt Dehradun,9000,active,9549284037,Rescue@NGO.com
+H101,Safe Zone Hub - Tapovan,branch_hub,H001,30.1300,78.2900,Tapovan Community Hall,400,active,9549284037,Rescue@NGO.com
+H102,Safe Zone Hub - Muni Ki Reti,branch_hub,H001,30.1118,78.3050,Govt School Muni Ki Reti,300,active,9549284037,Rescue@NGO.com
+H103,Safe Zone Hub - Raiwala,branch_hub,H002,30.0050,78.2100,Raiwala Railway Ground,350,active,9549284037,Rescue@NGO.com
+H104,Safe Zone Hub - Doiwala,branch_hub,H002,30.1760,78.1180,Doiwala PHC,250,active,9549284037,Rescue@NGO.com
+H105,Safe Zone Hub - Jwalapur,branch_hub,H003,29.9230,78.1280,Jwalapur Town Hall,300,degraded,9549284037,Rescue@NGO.com
+H106,Safe Zone Hub - Bhupatwala,branch_hub,H003,29.9620,78.1750,Bhupatwala Dharamshala,200,active,9549284037,Rescue@NGO.com
+H107,Safe Zone Hub - Kankhal,branch_hub,H003,29.9350,78.1300,Kankhal Community Centre,220,active,9549284037,Rescue@NGO.com
+H108,Safe Zone Hub - Laxman Jhula,branch_hub,H001,30.1230,78.3300,Laxman Jhula Panchayat Bhawan,180,active,9549284037,Rescue@NGO.com
+H109,Safe Zone Hub - Rishikesh AIIMS,branch_hub,H002,30.0760,78.1600,AIIMS Rishikesh Relief Point,500,active,9549284037,Rescue@NGO.com
+H110,Safe Zone Hub - Roorkee Civil Lines,branch_hub,H004,29.8700,77.8900,Civil Lines Municipal Hall,260,active,9549284037,Rescue@NGO.com
+H111,Safe Zone Hub - Clement Town,branch_hub,H005,30.2830,78.0100,Clement Town School Ground,240,active,9549284037,Rescue@NGO.com
+H112,Safe Zone Hub - Manglaur,branch_hub,H004,29.7900,77.8700,Manglaur Mandi Yard,200,degraded,9549284037,Rescue@NGO.com
+H113,Safe Zone Hub - Shivpuri,branch_hub,H001,30.1400,78.4100,Shivpuri Rafting Base Camp,150,active,9549284037,Rescue@NGO.com
+H114,Safe Zone Hub - Prem Nagar,branch_hub,H005,30.3300,77.9900,Prem Nagar Degree College,230,active,9549284037,Rescue@NGO.com
+H006,National Logistics Hub - Delhi NCR,super_stockist,,28.6139,77.2090,Pragati Maidan Warehouse Complex New Delhi,12000,active,9549284037,Rescue@NGO.com
+H007,Western Region Depot - Mumbai,super_stockist,,19.0760,72.8777,Wadala Truck Terminal Mumbai,10000,active,9549284037,Rescue@NGO.com
+H008,Coastal Response Hub - Chennai,super_stockist,,13.0827,80.2707,Madhavaram Logistics Park Chennai,9000,active,9549284037,Rescue@NGO.com
+H009,Eastern Region Depot - Kolkata,super_stockist,,22.5726,88.3639,Dankuni Freight Complex Kolkata,9500,active,9549284037,Rescue@NGO.com
+H010,Northeast Forward Base - Guwahati,super_stockist,,26.1445,91.7362,Amingaon Inland Depot Guwahati,7000,active,9549284037,Rescue@NGO.com
+H011,Desert Region Depot - Jaipur,super_stockist,,26.9124,75.7873,VKI Industrial Area Jaipur,6500,active,9549284037,Rescue@NGO.com
+H012,Central India Depot - Bhopal,super_stockist,,23.2599,77.4126,Mandideep Industrial Estate Bhopal,6000,active,9549284037,Rescue@NGO.com
+H013,Southern Plateau Hub - Hyderabad,super_stockist,,17.3850,78.4867,Medchal Logistics Zone Hyderabad,8000,active,9549284037,Rescue@NGO.com
+H014,Karnataka State Depot - Bengaluru,super_stockist,,12.9716,77.5946,Nelamangala Warehouse Cluster Bengaluru,8000,active,9549284037,Rescue@NGO.com
+H015,Kerala Coastal Depot - Kochi,super_stockist,,9.9312,76.2673,Kalamassery Industrial Area Kochi,5500,active,9549284037,Rescue@NGO.com
+H016,Bihar Flood Response Depot - Patna,super_stockist,,25.5941,85.1376,Didarganj Transport Nagar Patna,7000,active,9549284037,Rescue@NGO.com
+H017,UP Central Depot - Lucknow,super_stockist,,26.8467,80.9462,Transport Nagar Lucknow,7500,active,9549284037,Rescue@NGO.com
+H018,Odisha Cyclone Response Base - Bhubaneswar,super_stockist,,20.2961,85.8245,Mancheswar Industrial Estate Bhubaneswar,8500,active,9549284037,Rescue@NGO.com
+H019,Gujarat Seismic Response Depot - Ahmedabad,super_stockist,,23.0225,72.5714,Aslali Logistics Park Ahmedabad,7500,active,9549284037,Rescue@NGO.com
+H020,Himalayan Forward Base - Srinagar,super_stockist,,34.0837,74.7973,Pampore Storage Facility Srinagar,4500,active,9549284037,Rescue@NGO.com
+H021,Himachal Forward Base - Shimla,super_stockist,,31.1048,77.1734,Tara Devi Storage Depot Shimla,3500,active,9549284037,Rescue@NGO.com
+H022,Vidarbha Depot - Nagpur,super_stockist,,21.1458,79.0882,Butibori Industrial Area Nagpur,5000,active,9549284037,Rescue@NGO.com
+H115,Safe Zone Hub - Yamuna Khadar,branch_hub,H006,28.6500,77.2800,Mayur Vihar Community Centre Delhi,600,active,9549284037,Rescue@NGO.com
+H116,Safe Zone Hub - Gurugram Sohna Road,branch_hub,H006,28.4595,77.0266,Sohna Road Civil Hall Gurugram,450,active,9549284037,Rescue@NGO.com
+H117,Safe Zone Hub - Noida Sector 62,branch_hub,H006,28.6270,77.3640,Sector 62 Community Hall Noida,400,active,9549284037,Rescue@NGO.com
+H118,Safe Zone Hub - Kurla,branch_hub,H007,19.0726,72.8845,Kurla Municipal School Mumbai,500,active,9549284037,Rescue@NGO.com
+H119,Safe Zone Hub - Chembur,branch_hub,H007,19.0522,72.9005,Chembur Gymkhana Grounds Mumbai,450,active,9549284037,Rescue@NGO.com
+H120,Safe Zone Hub - Thane Majiwada,branch_hub,H007,19.2183,72.9781,Majiwada Community Hall Thane,400,degraded,9549284037,Rescue@NGO.com
+H121,Safe Zone Hub - Velachery,branch_hub,H008,12.9815,80.2180,Velachery Corporation School Chennai,380,active,9549284037,Rescue@NGO.com
+H122,Safe Zone Hub - Neelankarai,branch_hub,H008,12.9494,80.2596,Neelankarai Community Hall Chennai,300,active,9549284037,Rescue@NGO.com
+H123,Safe Zone Hub - Cuddalore,branch_hub,H008,11.7480,79.7714,Cuddalore Cyclone Shelter,700,active,9549284037,Rescue@NGO.com
+H124,Safe Zone Hub - Salt Lake,branch_hub,H009,22.5867,88.4173,Salt Lake Stadium Annexe Kolkata,800,active,9549284037,Rescue@NGO.com
+H125,Safe Zone Hub - Sundarbans Gosaba,branch_hub,H009,22.1657,88.8065,Gosaba Flood Shelter,500,active,9549284037,Rescue@NGO.com
+H126,Safe Zone Hub - Silchar,branch_hub,H010,24.8333,92.7789,Silchar Government College Ground,450,active,9549284037,Rescue@NGO.com
+H127,Safe Zone Hub - Dibrugarh,branch_hub,H010,27.4728,94.9120,Dibrugarh Riverside Shelter,350,active,9549284037,Rescue@NGO.com
+H128,Safe Zone Hub - Majuli,branch_hub,H010,26.9500,94.1667,Majuli Island Relief Point,250,degraded,9549284037,Rescue@NGO.com
+H129,Safe Zone Hub - Jodhpur,branch_hub,H011,26.2389,73.0243,Jodhpur Railway Ground,400,active,9549284037,Rescue@NGO.com
+H130,Safe Zone Hub - Bikaner,branch_hub,H011,28.0229,73.3119,Bikaner Panchayat Bhawan,300,active,9549284037,Rescue@NGO.com
+H131,Safe Zone Hub - Sehore,branch_hub,H012,23.2032,77.0844,Sehore District School,280,active,9549284037,Rescue@NGO.com
+H132,Safe Zone Hub - Hoshangabad,branch_hub,H012,22.7475,77.7274,Narmadapuram Flood Shelter,320,active,9549284037,Rescue@NGO.com
+H133,Safe Zone Hub - Warangal,branch_hub,H013,17.9689,79.5941,Warangal NIT Grounds,420,active,9549284037,Rescue@NGO.com
+H134,Safe Zone Hub - Vijayawada,branch_hub,H013,16.5062,80.6480,Vijayawada Indira Gandhi Stadium,600,active,9549284037,Rescue@NGO.com
+H135,Safe Zone Hub - Kodagu,branch_hub,H014,12.3375,75.8069,Madikeri Town Hall Kodagu,300,active,9549284037,Rescue@NGO.com
+H136,Safe Zone Hub - Belagavi,branch_hub,H014,15.8497,74.4977,Belagavi District Ground,350,active,9549284037,Rescue@NGO.com
+H137,Safe Zone Hub - Alappuzha,branch_hub,H015,9.4981,76.3388,Alappuzha Boat Jetty Shelter,400,active,9549284037,Rescue@NGO.com
+H138,Safe Zone Hub - Wayanad,branch_hub,H015,11.6854,76.1320,Kalpetta Community Hall Wayanad,300,active,9549284037,Rescue@NGO.com
+H139,Safe Zone Hub - Idukki,branch_hub,H015,9.9189,77.1025,Idukki Landslide Relief Point,250,degraded,9549284037,Rescue@NGO.com
+H140,Safe Zone Hub - Darbhanga,branch_hub,H016,26.1542,85.8918,Darbhanga Flood Shelter,500,active,9549284037,Rescue@NGO.com
+H141,Safe Zone Hub - Muzaffarpur,branch_hub,H016,26.1209,85.3647,Muzaffarpur Stadium Shelter,450,active,9549284037,Rescue@NGO.com
+H142,Safe Zone Hub - Gorakhpur,branch_hub,H017,26.7606,83.3732,Gorakhpur University Ground,480,active,9549284037,Rescue@NGO.com
+H143,Safe Zone Hub - Varanasi,branch_hub,H017,25.3176,82.9739,Varanasi Ghat Relief Point,400,active,9549284037,Rescue@NGO.com
+H144,Safe Zone Hub - Puri,branch_hub,H018,19.8135,85.8312,Puri Multi-purpose Cyclone Shelter,900,active,9549284037,Rescue@NGO.com
+H145,Safe Zone Hub - Paradip,branch_hub,H018,20.3165,86.6085,Paradip Port Cyclone Shelter,750,active,9549284037,Rescue@NGO.com
+H146,Safe Zone Hub - Bhuj,branch_hub,H019,23.2420,69.6669,Bhuj Earthquake Memorial Ground,550,active,9549284037,Rescue@NGO.com
+H147,Safe Zone Hub - Rajkot,branch_hub,H019,22.3039,70.8022,Rajkot Race Course Ground,500,active,9549284037,Rescue@NGO.com
+H148,Safe Zone Hub - Leh,branch_hub,H020,34.1526,77.5771,Leh High-Altitude Relief Point,200,active,9549284037,Rescue@NGO.com
+H149,Safe Zone Hub - Kullu,branch_hub,H021,31.9579,77.1095,Kullu Dhalpur Ground,300,active,9549284037,Rescue@NGO.com
+H150,Safe Zone Hub - Mandi,branch_hub,H021,31.7076,76.9310,Mandi Paddal Ground,320,active,9549284037,Rescue@NGO.com
+H151,Safe Zone Hub - Chandrapur,branch_hub,H022,19.9615,79.2961,Chandrapur District Hall,280,active,9549284037,Rescue@NGO.com

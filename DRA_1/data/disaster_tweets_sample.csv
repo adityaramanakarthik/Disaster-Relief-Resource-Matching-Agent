@@ -1,0 +1,81 @@
+id,keyword,location,text,target
+1,flood,Rishikesh,Ganga overflowing near Tapovan whole lane underwater families on rooftops #flood,1
+2,trapped,Muni Ki Reti,People trapped second floor water rising fast send boats now,1
+3,injured,Raiwala,Man injured head bleeding need first aid no ambulance reaching,1
+4,landslide,Tapovan,Landslide blocked the bridge road no vehicles can pass since morning,1
+5,evacuate,Doiwala,Authorities asking to evacuate low lying areas move to safe zone hall,1
+6,medical,Bhupatwala,Diabetic patient out of insulin pharmacy shut for two days please help,1
+7,sunny,Dehradun,Beautiful sunny morning perfect for a walk by the river,0
+8,food,Jwalapur,No food no clean water for two days kids hungry need rations,1
+9,rescue,Raiwala,Rescue team reached station ground distributing life jackets,1
+10,storm,Haridwar,Heavy storm warning issued for next 24 hours stay indoors,1
+11,party,Dehradun,Great party last night the music was amazing,0
+12,shelter,Doiwala,Roof blown away need tarpaulin and blankets very cold tonight,1
+13,flood,Kankhal,Water entered homes in Kankhal elderly stuck need help,1
+14,rescue,Laxman Jhula,Two people swept near Laxman Jhula ghat rescue teams deployed,1
+15,medical,Rishikesh,AIIMS Rishikesh setting up emergency medical camp for flood victims,1
+16,coffee,Dehradun,Nothing beats a hot coffee on a rainy afternoon,0
+17,evacuate,Roorkee,Roorkee civil lines flooded families moving to relief shelter,1
+18,injured,Manglaur,Man with deep wound bleeding needs urgent first aid in Manglaur,1
+19,water,Clement Town,Entire street in Clement Town without drinking water since yesterday,1
+20,cricket,Dehradun,What a match yesterday the last over was thrilling,0
+21,collapse,Haridwar,Building collapsed in SIDCUL area people feared trapped inside,1
+22,medical,Prem Nagar,Pregnant woman needs transport to hospital in Prem Nagar urgently,1
+23,shelter,Bhupatwala,Cold night many elderly without blankets in Bhupatwala shelter,1
+24,festival,Haridwar,Ganga aarti was beautiful this evening huge crowd gathered,0
+25,rescue,Manglaur,People stranded on terrace in Manglaur need boat rescue,1
+26,food,Roorkee,Ten people in shelter need ration and clean water Roorkee outskirts,1
+27,medical,Kankhal,Diabetic patient serious ran out of insulin in Kankhal,1
+28,traffic,Dehradun,Traffic near clock tower was heavy during the morning rush,0
+29,fracture,Muni Ki Reti,Man with fractured leg stuck upstairs cannot walk needs help,1
+30,storm,Roorkee,Meteorology dept warns of heavy rain and thunderstorm over Roorkee,1
+31,flood,Silchar,Barak river above danger mark three wards submerged in Silchar people on terraces,1
+32,rescue,Silchar,NDRF boats operating from Silchar college ground since morning long queue of families,1
+33,food,Majuli,Majuli island cut off ferry suspended rice stock finished in our village,1
+34,medical,Dibrugarh,Fever spreading in Dibrugarh relief camp need doctors and ORS urgently,1
+35,flood,Darbhanga,Kosi embankment seepage water entering Darbhanga outskirts cattle stranded,1
+36,shelter,Muzaffarpur,Two hundred people in Muzaffarpur stadium shelter no blankets for children,1
+37,evacuate,Gorakhpur,Rapti rising Gorakhpur admin announcing evacuation on loudspeakers low areas,1
+38,water,Varanasi,Ghat side lanes flooded in Varanasi hand pumps submerged drinking water needed,1
+39,cyclone,Puri,Cyclone alert sirens at Puri beach shops closing fishermen pulling boats out,1
+40,cyclone,Paradip,Paradip port signal number eight hoisted trucks moving inland,1
+41,shelter,Cuddalore,Cuddalore cyclone shelter already at capacity where should new families go,1
+42,flood,Neelankarai,Neelankarai streets waist deep after overnight rain autos stalled everywhere,1
+43,flood,Velachery,Velachery lake overflowing again ground floor houses flooded second time this month,1
+44,rescue,Alappuzha,Backwater village near Alappuzha needs country boats elderly cannot wade,1
+45,landslide,Wayanad,Small landslide near Kalpetta road half blocked mud still sliding,1
+46,landslide,Idukki,Cracks widening on hillside above Idukki colony families moving out tonight,1
+47,medical,Kodagu,Madikeri camp needs insulin and BP medicines many elderly patients,1
+48,flood,Kurla,Mithi river backflow Kurla ground floors flooded local trains stopped,1
+49,rescue,Chembur,Wall collapse in Chembur two persons feared under debris JCB needed,1
+50,storm,Thane,Hoarding collapsed on Thane highway traffic blocked minor injuries reported,1
+51,heatwave,Nagpur,Nagpur at 47 degrees stampede for water tanker in Chandrapur colony,1
+52,heatwave,Jaipur,Heat stroke cases rising in Jaipur govt hospital ice packs and ORS short,1
+53,earthquake,Bhuj,Strong tremor felt in Bhuj people out on streets some old walls cracked,1
+54,earthquake,Rajkot,Tremors in Rajkot too office buildings evacuated waiting for all clear,1
+55,fire,Delhi,Fire in Delhi cloth market godown smoke visible from metro station,1
+56,evacuate,Yamuna Khadar,Yamuna crossing warning mark Khadar families told to move to Mayur Vihar camp,1
+57,water,Gurugram,Sohna road society without water tankers not reaching due to waterlogging,1
+58,avalanche,Leh,Avalanche warning on Khardung La route army advising no civilian movement,1
+59,cold,Leh,Stranded tourists in Leh guesthouses heaters and kerosene running out,1
+60,landslide,Kullu,Boulders on Kullu Manali highway near Dhalpur one lane open,1
+61,flood,Mandi,Beas rising at Mandi Paddal ground shifted vehicles from riverbank,1
+62,fire,Bengaluru,Short circuit fire in Belagavi market two shops gutted no casualties,1
+63,rescue,Sundarbans,Gosaba jetty damaged high tide entering village bunds need sandbags,1
+64,food,Salt Lake,Community kitchen at Salt Lake stadium feeding 800 need more rice and dal,1
+65,medical,Hyderabad,Warangal camp reporting diarrhoea cases water purification tablets needed,1
+66,flood,Vijayawada,Krishna river inflows heavy Vijayawada low lying colonies alerted,1
+67,rumour,Delhi,Forwarded message says magnitude 9 quake predicted for Delhi tomorrow 3pm stay out of homes,0
+68,rumour,Haridwar,Audio clip claims dam gates will be opened secretly tonight huge wave coming share fast,0
+69,rumour,Mumbai,Message says crocodiles released from sanctuary swimming in Kurla floodwater,0
+70,rumour,Rishikesh,WhatsApp says entire Mussoorie hillside collapsing tonight satellite confirmed leave now,0
+71,rumour,Chennai,Viral post says relief camps refusing entry without aadhaar card dont bother going,0
+72,rumour,Patna,Caller asking 500 rupees registration fee for flood compensation seems official,0
+73,traffic,Mumbai,Usual Monday traffic on western express highway nothing unusual,0
+74,cricket,Chennai,Great chase at Chepauk last night what a finish,0
+75,food,Bengaluru,Trying the new dosa place in Indiranagar totally worth it,0
+76,sunny,Kochi,Lovely sunset at Fort Kochi beach today,0
+77,storm,Delhi,That thriller movie storm scene was so realistic goosebumps,0
+78,fire,Kolkata,This new biryani place is fire best in town,0
+79,flood,Hyderabad,Flooded with work this week send coffee,0
+80,earthquake,Mumbai,The bass at last night concert was an earthquake insane show,0

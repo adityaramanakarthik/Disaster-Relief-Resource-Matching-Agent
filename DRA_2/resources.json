@@ -1,0 +1,163 @@
+[
+  {
+    "id": "res-1",
+    "name": "Oxygen Cylinder",
+    "category": "medical",
+    "quantity": 15,
+    "location": "Zone A"
+  },
+  {
+    "id": "res-2",
+    "name": "Emergency Rations",
+    "category": "food",
+    "quantity": 45,
+    "location": "Zone B"
+  },
+  {
+    "id": "res-3",
+    "name": "First Aid Kit",
+    "category": "medical",
+    "quantity": 0,
+    "location": "Zone A"
+  },
+  {
+    "id": "res-4",
+    "name": "Blankets",
+    "category": "shelter",
+    "quantity": 55,
+    "location": "Zone A"
+  },
+  {
+    "id": "Res 10",
+    "name": "Tents",
+    "category": "none",
+    "quantity": 0,
+    "location": "Zone 20"
+  },
+  {
+    "id": "res-5",
+    "name": "High-Capacity Tents",
+    "category": "shelter",
+    "quantity": 20,
+    "location": "Zone C"
+  },
+  {
+    "id": "res-6",
+    "name": "Potable Water Tanker (5000L)",
+    "category": "water",
+    "quantity": 4,
+    "location": "Zone C"
+  },
+  {
+    "id": "res-7",
+    "name": "Water Purification Tablets (Box)",
+    "category": "water",
+    "quantity": 200,
+    "location": "Zone B"
+  },
+  {
+    "id": "res-8",
+    "name": "Portable Diesel Generator (5kW)",
+    "category": "power",
+    "quantity": 15,
+    "location": "Zone C"
+  },
+  {
+    "id": "res-9",
+    "name": "Diesel Fuel (50L Drum)",
+    "category": "fuel",
+    "quantity": 40,
+    "location": "Zone C"
+  },
+  {
+    "id": "res-10",
+    "name": "Hydraulic Rescue Tool",
+    "category": "rescue",
+    "quantity": 8,
+    "location": "Zone A"
+  },
+  {
+    "id": "res-11",
+    "name": "Rubble Clearing Excavator",
+    "category": "heavy_machinery",
+    "quantity": 2,
+    "location": "Zone D"
+  },
+  {
+    "id": "res-12",
+    "name": "Swiftwater Rescue Boat",
+    "category": "rescue",
+    "quantity": 4,
+    "location": "Zone B"
+  },
+  {
+    "id": "res-13",
+    "name": "Satellite Phone",
+    "category": "communication",
+    "quantity": 25,
+    "location": "Zone A"
+  },
+  {
+    "id": "res-14",
+    "name": "VHF Radio Base Station",
+    "category": "communication",
+    "quantity": 0,
+    "location": "Zone B"
+  },
+  {
+    "id": "res-15",
+    "name": "Mobile Cell Tower (COW)",
+    "category": "communication",
+    "quantity": 1,
+    "location": "Zone D"
+  },
+  {
+    "id": "res-16",
+    "name": "All-Terrain Cargo Truck",
+    "category": "transport",
+    "quantity": 12,
+    "location": "Zone D"
+  },
+  {
+    "id": "res-17",
+    "name": "Medevac Helicopter",
+    "category": "transport",
+    "quantity": 2,
+    "location": "Zone A"
+  },
+  {
+    "id": "res-18",
+    "name": "Urban Search & Rescue Team",
+    "category": "personnel",
+    "quantity": 4,
+    "location": "Zone B"
+  },
+  {
+    "id": "res-19",
+    "name": "Trauma Surgical Team",
+    "category": "personnel",
+    "quantity": 2,
+    "location": "Zone A"
+  },
+  {
+    "id": "res-20",
+    "name": "Portable Latrine Unit",
+    "category": "sanitation",
+    "quantity": 50,
+    "location": "Zone C"
+  },
+  {
+    "id": "res-21",
+    "name": "Biohazard Disposal Kits",
+    "category": "sanitation",
+    "quantity": 120,
+    "location": "Zone A"
+  },
+  {
+    "id": "RES 3",
+    "name": "FIRST AID KITS",
+    "category": "MEDICAL",
+    "quantity": 38,
+    "location": "Zone B"
+  }
+]

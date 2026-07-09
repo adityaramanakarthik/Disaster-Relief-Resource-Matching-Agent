@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReliefMatch — Disaster Relief Resource-Matching Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #06101c;
+      --navy-900: #0a1628;
+      --navy-800: #12233a;
+      --navy-700: #1a3352;
+      --amber: #e8a317;
+      --amber-bright: #f5c542;
+      --amber-dim: rgba(232, 163, 23, 0.15);
+      --ink: #e8eef6;
+      --muted: #8fa3b8;
+      --white: #f7fafc;
+      --line: rgba(232, 163, 23, 0.28);
+      --font-display: "Bebas Neue", Impact, sans-serif;
+      --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--navy-950);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Atmosphere */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 15% -10%, rgba(232, 163, 23, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 95% 20%, rgba(26, 80, 140, 0.35) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(10, 40, 70, 0.5) 0%, transparent 55%),
+        linear-gradient(165deg, #07111f 0%, #0c1a2e 45%, #061018 100%);
+    }
+
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 70%);
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Hero — one composition */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 72px 0 64px;
+      animation: rise 0.9s ease-out both;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 12vw, 6.5rem);
+      letter-spacing: 0.04em;
+      line-height: 0.92;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .brand span {
+      color: var(--amber);
+    }
+
+    .hero-line {
+      max-width: 34rem;
+      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      max-width: 32rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: rise 1s 0.15s ease-out both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--navy-950);
+      box-shadow: 0 8px 28px rgba(232, 163, 23, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-bright);
+      box-shadow: 0 12px 32px rgba(232, 163, 23, 0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--amber);
+      color: var(--amber-bright);
+    }
+
+    .scroll-hint {
+      margin-top: 56px;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0 0;
+      animation: rise 0.8s ease-out both;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .lede {
+      max-width: 36rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 36px;
+    }
+
+    /* Audience paths — interaction containers, not decorative cards */
+    .paths {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .paths { grid-template-columns: 1fr; }
+    }
+
+    .path {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 28px 26px;
+      background: linear-gradient(145deg, rgba(18, 35, 58, 0.9), rgba(10, 22, 40, 0.95));
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .path:hover {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(232, 163, 23, 0.2), 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .path h3 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .path p {
+      color: var(--muted);
+      flex: 1;
+      font-size: 1rem;
+    }
+
+    .path .meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .path .btn {
+      align-self: flex-start;
+      margin-top: 8px;
+    }
+
+    /* How to use */
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 18px;
+      max-width: 40rem;
+      counter-reset: step;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      counter-increment: step;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      line-height: 1;
+      padding-top: 2px;
+    }
+
+    .steps strong {
+      display: block;
+      color: var(--white);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .steps span {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.9; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="brand">Relief<span>Match</span></p>
+      <p class="hero-line">Disaster Relief Resource-Matching Agent</p>
+      <p class="hero-sub">
+        Match urgent needs to available supplies with AI agents — then keep humans in control for the final call.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#audiences">Choose your path</a>
+        <a class="btn btn-ghost" href="#how">How to use</a>
+      </div>
+      <p class="scroll-hint">Scroll for audiences</p>
+    </header>
+
+    <section id="audiences" aria-labelledby="audiences-heading">
+      <p class="section-label">Who it’s for</p>
+      <h2 id="audiences-heading">Two ways in</h2>
+      <p class="lede">
+        Pick the interface that matches your role. Both apps run locally once you start the launcher.
+      </p>
+
+      <div class="paths">
+        <article class="path">
+          <p class="meta">Individuals</p>
+          <h3>Need help</h3>
+          <p>
+            Chat with the relief agent. Describe what’s happening — location, supplies, quantity, urgency —
+            and get grounded recommendations from inventory plus survival guidance.
+          </p>
+          <a class="btn btn-primary" href="http://localhost:8501" target="_blank" rel="noopener">
+            Open individual assistant →
+          </a>
+        </article>
+
+        <article class="path">
+          <p class="meta">Organizations</p>
+          <h3>Manage resources</h3>
+          <p>
+            Operate the request queue and live inventory. Submit support requests, add or remove stock,
+            and watch the matching engine allocate resources in real time.
+          </p>
+          <a class="btn btn-primary" href="http://localhost:5000" target="_blank" rel="noopener">
+            Open operations portal →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-heading">
+      <p class="section-label">How to use</p>
+      <h2 id="how-heading">From zero to match</h2>
+      <p class="lede">
+        Start everything from the repo root, then return here and pick your audience.
+      </p>
+      <ol class="steps">
+        <li>
+          <div>
+            <strong>Start Ollama</strong>
+            <span>Ensure a local model is available (e.g. <code>ollama serve</code>).</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Launch the suite</strong>
+            <span>From the repo root run <code>python start.py</code> (or <code>./start.sh</code>).</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Open this page</strong>
+            <span>Visit <code>http://localhost:8080</code> — you’re here.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Choose your path</strong>
+            <span>Individuals → chat on port 8501. Organizations → portal on port 5000.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>
+        ReliefMatch — Disaster Relief Resource-Matching Agent.
+        Apps: <a href="http://localhost:8501">individuals</a> ·
+        <a href="http://localhost:5000">organizations</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

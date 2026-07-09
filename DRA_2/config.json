@@ -1,0 +1,6 @@
+{
+  "ollama_endpoint": "http://localhost:11434",
+  "model": "llama3.2",
+  "max_retries": 3,
+  "timeout_seconds": 20
+}

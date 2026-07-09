@@ -1,0 +1,305 @@
+{
+  "last_updated": "2026-07-05T18:00:00Z",
+  "depots": [
+    {"id": "DEP-01", "name": "Central Relief Warehouse", "location": "Jaipur"},
+    {"id": "DEP-02", "name": "Coastal Response Hub", "location": "Chennai"},
+    {"id": "DEP-03", "name": "Northeast Forward Base", "location": "Guwahati"}
+  ],
+  "resources": [
+    {
+      "resource_id": "RES-001",
+      "type": "water",
+      "name": "Bottled Drinking Water",
+      "unit": "litres",
+      "quantity_available": 25000,
+      "depot": "DEP-01",
+      "attributes": {"packaging": "1L bottles", "shelf_life_days": 365, "purification": "pre-treated"}
+    },
+    {
+      "resource_id": "RES-002",
+      "type": "water",
+      "name": "Water Purification Tablets",
+      "unit": "tablets",
+      "quantity_available": 100000,
+      "depot": "DEP-02",
+      "attributes": {"litres_per_tablet": 1, "shelf_life_days": 1460}
+    },
+    {
+      "resource_id": "RES-003",
+      "type": "food",
+      "name": "Ready-to-Eat Meal Kits",
+      "unit": "kits",
+      "quantity_available": 12000,
+      "depot": "DEP-01",
+      "attributes": {"meals_per_kit": 3, "dietary": ["vegetarian"], "shelf_life_days": 180}
+    },
+    {
+      "resource_id": "RES-004",
+      "type": "food",
+      "name": "High-Energy Biscuits",
+      "unit": "cartons",
+      "quantity_available": 4500,
+      "depot": "DEP-03",
+      "attributes": {"packets_per_carton": 24, "suitable_for_children": true}
+    },
+    {
+      "resource_id": "RES-005",
+      "type": "medicine",
+      "name": "First Aid Kits",
+      "unit": "kits",
+      "quantity_available": 3200,
+      "depot": "DEP-01",
+      "attributes": {"contents": ["bandages", "antiseptic", "painkillers", "ORS"], "cold_chain_required": false}
+    },
+    {
+      "resource_id": "RES-006",
+      "type": "medicine",
+      "name": "Emergency Medical Supplies (Trauma)",
+      "unit": "crates",
+      "quantity_available": 480,
+      "depot": "DEP-02",
+      "attributes": {"contents": ["IV fluids", "sutures", "splints", "antibiotics"], "cold_chain_required": true, "cold_chain_hours": 48}
+    },
+    {
+      "resource_id": "RES-007",
+      "type": "medicine",
+      "name": "Oral Rehydration Salts (ORS)",
+      "unit": "sachets",
+      "quantity_available": 80000,
+      "depot": "DEP-03",
+      "attributes": {"cold_chain_required": false}
+    },
+    {
+      "resource_id": "RES-008",
+      "type": "blankets",
+      "name": "Thermal Relief Blankets",
+      "unit": "pieces",
+      "quantity_available": 15000,
+      "depot": "DEP-01",
+      "attributes": {"material": "fleece", "size": "adult"}
+    },
+    {
+      "resource_id": "RES-009",
+      "type": "shelter",
+      "name": "Family Relief Tents",
+      "unit": "tents",
+      "quantity_available": 900,
+      "depot": "DEP-02",
+      "attributes": {"capacity_persons": 6, "waterproof": true, "setup_minutes": 30}
+    },
+    {
+      "resource_id": "RES-010",
+      "type": "shelter",
+      "name": "Tarpaulin Sheets",
+      "unit": "sheets",
+      "quantity_available": 8000,
+      "depot": "DEP-03",
+      "attributes": {"size_m": "4x6", "uv_resistant": true}
+    },
+    {
+      "resource_id": "RES-011",
+      "type": "vehicle",
+      "name": "Relief Supply Trucks",
+      "unit": "vehicles",
+      "quantity_available": 22,
+      "depot": "DEP-01",
+      "attributes": {"payload_tonnes": 8, "terrain": "road", "fuel_type": "diesel", "requires_driver": true}
+    },
+    {
+      "resource_id": "RES-012",
+      "type": "vehicle",
+      "name": "All-Terrain Utility Vehicles",
+      "unit": "vehicles",
+      "quantity_available": 10,
+      "depot": "DEP-03",
+      "attributes": {"payload_tonnes": 1.5, "terrain": "off-road", "fuel_type": "diesel"}
+    },
+    {
+      "resource_id": "RES-013",
+      "type": "boat",
+      "name": "Inflatable Rescue Boats",
+      "unit": "boats",
+      "quantity_available": 35,
+      "depot": "DEP-02",
+      "attributes": {"capacity_persons": 8, "motorized": true, "draft_cm": 25}
+    },
+    {
+      "resource_id": "RES-014",
+      "type": "helicopter",
+      "name": "Medium-Lift Helicopters",
+      "unit": "aircraft",
+      "quantity_available": 3,
+      "depot": "DEP-01",
+      "attributes": {"payload_kg": 3000, "range_km": 550, "winch_equipped": true, "crew_required": 3}
+    },
+    {
+      "resource_id": "RES-015",
+      "type": "volunteers",
+      "name": "General Relief Volunteers",
+      "unit": "persons",
+      "quantity_available": 420,
+      "depot": "DEP-01",
+      "attributes": {"skills": ["distribution", "shelter setup", "crowd management"], "deployable_within_hours": 12}
+    },
+    {
+      "resource_id": "RES-016",
+      "type": "medical_team",
+      "name": "Mobile Medical Teams",
+      "unit": "teams",
+      "quantity_available": 14,
+      "depot": "DEP-02",
+      "attributes": {"members_per_team": 6, "specialties": ["trauma", "pediatrics", "epidemic response"], "self_sufficient_days": 7}
+    },
+    {
+      "resource_id": "RES-017",
+      "type": "fuel",
+      "name": "Diesel Fuel Reserve",
+      "unit": "litres",
+      "quantity_available": 60000,
+      "depot": "DEP-01",
+      "attributes": {"fuel_type": "diesel", "storage": "mobile bowsers"}
+    },
+    {
+      "resource_id": "RES-018",
+      "type": "fuel",
+      "name": "Aviation Fuel (Jet A-1)",
+      "unit": "litres",
+      "quantity_available": 18000,
+      "depot": "DEP-01",
+      "attributes": {"fuel_type": "jet_a1", "restricted_use": "helicopters only"}
+    },
+    {
+      "resource_id": "RES-019",
+      "type": "hygiene",
+      "name": "Family Hygiene Kits",
+      "unit": "kits",
+      "quantity_available": 6500,
+      "depot": "DEP-03",
+      "attributes": {"contents": ["soap", "sanitary pads", "toothpaste", "detergent"], "persons_covered": 5}
+    },
+    {
+      "resource_id": "RES-020",
+      "type": "power",
+      "name": "Portable Diesel Generators",
+      "unit": "units",
+      "quantity_available": 55,
+      "depot": "DEP-02",
+      "attributes": {"output_kva": 5, "fuel_type": "diesel", "runtime_hours_per_tank": 12}
+    },
+    {
+      "resource_id": "RES-021",
+      "type": "vehicle",
+      "name": "Evacuation Pickup Trucks",
+      "unit": "vehicles",
+      "quantity_available": 24,
+      "depot": "hub network",
+      "attributes": {
+        "vehicle_class": "pickup",
+        "capacity_persons": 6,
+        "stretcher_capable": false,
+        "terrain": "rough road",
+        "fuel_type": "diesel",
+        "fleet_by_hub": {"H001": 4, "H006": 5, "H007": 3, "H010": 4, "H016": 4, "H021": 4}
+      }
+    },
+    {
+      "resource_id": "RES-022",
+      "type": "vehicle",
+      "name": "Evacuation SUVs / Jeeps",
+      "unit": "vehicles",
+      "quantity_available": 15,
+      "depot": "hub network",
+      "attributes": {
+        "vehicle_class": "suv",
+        "capacity_persons": 7,
+        "stretcher_capable": false,
+        "terrain": "off-road capable",
+        "fuel_type": "diesel",
+        "fleet_by_hub": {"H001": 3, "H006": 3, "H013": 3, "H018": 3, "H020": 3}
+      }
+    },
+    {
+      "resource_id": "RES-023",
+      "type": "vehicle",
+      "name": "Evacuation Mini Buses",
+      "unit": "vehicles",
+      "quantity_available": 8,
+      "depot": "hub network",
+      "attributes": {
+        "vehicle_class": "minibus",
+        "capacity_persons": 26,
+        "stretcher_capable": false,
+        "terrain": "paved road only",
+        "fuel_type": "diesel",
+        "fleet_by_hub": {"H006": 2, "H007": 2, "H008": 2, "H009": 2}
+      }
+    },
+    {
+      "resource_id": "RES-024",
+      "type": "vehicle",
+      "name": "Evacuation Buses",
+      "unit": "vehicles",
+      "quantity_available": 6,
+      "depot": "hub network",
+      "attributes": {
+        "vehicle_class": "bus",
+        "capacity_persons": 50,
+        "stretcher_capable": false,
+        "terrain": "paved road only",
+        "fuel_type": "diesel",
+        "fleet_by_hub": {"H006": 2, "H008": 1, "H016": 2, "H018": 1}
+      }
+    },
+    {
+      "resource_id": "RES-025",
+      "type": "ambulance",
+      "name": "Ambulances (Basic Life Support)",
+      "unit": "vehicles",
+      "quantity_available": 10,
+      "depot": "hub network",
+      "attributes": {
+        "vehicle_class": "ambulance_bls",
+        "stretchers": 1,
+        "seated_capacity": 2,
+        "for": "patients unable to sit, fractures, unconscious, active labour",
+        "fleet_by_hub": {"H001": 1, "H006": 2, "H007": 2, "H008": 1, "H013": 1, "H015": 1, "H016": 1, "H018": 1}
+      }
+    },
+    {
+      "resource_id": "RES-026",
+      "type": "ambulance",
+      "name": "Ambulances (Advanced Life Support)",
+      "unit": "vehicles",
+      "quantity_available": 4,
+      "depot": "hub network",
+      "attributes": {
+        "vehicle_class": "ambulance_als",
+        "stretchers": 1,
+        "seated_capacity": 1,
+        "ventilator": true,
+        "paramedic_onboard": true,
+        "for": "critical patients: cardiac, ventilation, severe trauma",
+        "fleet_by_hub": {"H006": 1, "H007": 1, "H008": 1, "H013": 1}
+      }
+    },
+    {
+      "resource_id": "RES-027",
+      "type": "beds",
+      "name": "Relief Camp Folding Cots (Beds)",
+      "unit": "cots",
+      "quantity_available": 2400,
+      "depot": "DEP-01",
+      "attributes": {"kind": "folding cot", "persons_per_cot": 1, "with_bedding": true}
+    },
+    {
+      "resource_id": "RES-028",
+      "type": "beds",
+      "name": "Field Hospital Beds",
+      "unit": "beds",
+      "quantity_available": 150,
+      "depot": "DEP-02",
+      "attributes": {"kind": "medical bed", "persons_per_bed": 1,
+                     "oxygen_point": true, "requires": "deployed medical team"}
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "active_requests": [
+    {
+      "request_id": "REQ-1041",
+      "disaster_type": "flood",
+      "location": "Guwahati",
+      "requested_resources": [
+        {"type": "boat", "quantity": 12},
+        {"type": "water", "quantity": 8000, "unit": "litres"},
+        {"type": "food", "quantity": 2500, "unit": "kits"}
+      ],
+      "beneficiaries": 4200,
+      "status": "active",
+      "priority": "critical",
+      "timestamp": "2026-07-04T06:30:00Z",
+      "notes": "Brahmaputra overflow; three districts cut off by road."
+    },
+    {
+      "request_id": "REQ-1042",
+      "disaster_type": "flood",
+      "location": "Silchar",
+      "requested_resources": [
+        {"type": "medicine", "quantity": 200, "unit": "kits"},
+        {"type": "water", "quantity": 5000, "unit": "litres"}
+      ],
+      "beneficiaries": 1800,
+      "status": "partially_fulfilled",
+      "priority": "high",
+      "timestamp": "2026-07-03T14:10:00Z",
+      "notes": "Waterborne disease risk rising; ORS demand expected."
+    },
+    {
+      "request_id": "REQ-1043",
+      "disaster_type": "heatwave",
+      "location": "Jaipur",
+      "requested_resources": [
+        {"type": "water", "quantity": 12000, "unit": "litres"},
+        {"type": "medical_team", "quantity": 2}
+      ],
+      "beneficiaries": 3000,
+      "status": "active",
+      "priority": "high",
+      "timestamp": "2026-07-05T09:00:00Z",
+      "notes": "Cooling centres running; heatstroke cases increasing."
+    },
+    {
+      "request_id": "REQ-1044",
+      "disaster_type": "landslide",
+      "location": "Shimla",
+      "requested_resources": [
+        {"type": "helicopter", "quantity": 1},
+        {"type": "medical_team", "quantity": 1},
+        {"type": "shelter", "quantity": 60, "unit": "tents"}
+      ],
+      "beneficiaries": 350,
+      "status": "active",
+      "priority": "critical",
+      "timestamp": "2026-07-05T17:45:00Z",
+      "notes": "Highway blocked; air access only for the next 48 hours."
+    }
+  ],
+  "historical_requests": [
+    {
+      "request_id": "REQ-0988",
+      "disaster_type": "cyclone",
+      "location": "Chennai",
+      "requested_resources": [
+        {"type": "shelter", "quantity": 400, "unit": "tents"},
+        {"type": "food", "quantity": 6000, "unit": "kits"},
+        {"type": "power", "quantity": 30, "unit": "units"}
+      ],
+      "beneficiaries": 12000,
+      "status": "fulfilled",
+      "priority": "critical",
+      "timestamp": "2025-11-18T05:00:00Z",
+      "notes": "Cyclone Vayan landfall; fulfilled in 72 hours."
+    },
+    {
+      "request_id": "REQ-0991",
+      "disaster_type": "flood",
+      "location": "Guwahati",
+      "requested_resources": [
+        {"type": "boat", "quantity": 20},
+        {"type": "water", "quantity": 15000, "unit": "litres"}
+      ],
+      "beneficiaries": 9000,
+      "status": "fulfilled",
+      "priority": "critical",
+      "timestamp": "2025-07-22T08:15:00Z",
+      "notes": "Annual monsoon flooding; boats were the binding constraint."
+    },
+    {
+      "request_id": "REQ-1002",
+      "disaster_type": "earthquake",
+      "location": "Bhuj",
+      "requested_resources": [
+        {"type": "medical_team", "quantity": 6},
+        {"type": "medicine", "quantity": 150, "unit": "crates"},
+        {"type": "shelter", "quantity": 800, "unit": "tents"}
+      ],
+      "beneficiaries": 25000,
+      "status": "fulfilled",
+      "priority": "critical",
+      "timestamp": "2026-01-09T03:40:00Z",
+      "notes": "6.4 magnitude; trauma supplies ran short in first 24 hours."
+    },
+    {
+      "request_id": "REQ-1015",
+      "disaster_type": "wildfire",
+      "location": "Dehradun",
+      "requested_resources": [
+        {"type": "helicopter", "quantity": 2},
+        {"type": "volunteers", "quantity": 120}
+      ],
+      "beneficiaries": 1500,
+      "status": "fulfilled",
+      "priority": "high",
+      "timestamp": "2026-04-12T11:20:00Z",
+      "notes": "Forest fire near settlements; aerial water drops used."
+    },
+    {
+      "request_id": "REQ-1020",
+      "disaster_type": "flood",
+      "location": "Kochi",
+      "requested_resources": [
+        {"type": "boat", "quantity": 15},
+        {"type": "hygiene", "quantity": 2000, "unit": "kits"},
+        {"type": "medicine", "quantity": 30000, "unit": "sachets"}
+      ],
+      "beneficiaries": 11000,
+      "status": "partially_fulfilled",
+      "priority": "critical",
+      "timestamp": "2025-08-14T07:50:00Z",
+      "notes": "ORS sachets fully supplied; boat shortage delayed evacuation."
+    },
+    {
+      "request_id": "REQ-1028",
+      "disaster_type": "heatwave",
+      "location": "Nagpur",
+      "requested_resources": [
+        {"type": "water", "quantity": 20000, "unit": "litres"},
+        {"type": "medical_team", "quantity": 3}
+      ],
+      "beneficiaries": 5000,
+      "status": "fulfilled",
+      "priority": "high",
+      "timestamp": "2026-05-28T10:00:00Z",
+      "notes": "Peak demand at 20k litres/day for 5000 affected people."
+    }
+  ]
+}
