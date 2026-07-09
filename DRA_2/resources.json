@@ -10,7 +10,7 @@
     "id": "res-2",
     "name": "Emergency Rations",
     "category": "food",
-    "quantity": 45,
+    "quantity": 0,
     "location": "Zone B"
   },
   {
@@ -158,6 +158,20 @@
     "name": "FIRST AID KITS",
     "category": "MEDICAL",
     "quantity": 38,
+    "location": "Zone B"
+  },
+  {
+    "id": "res-2000",
+    "name": "Double Beds",
+    "category": "Shelter",
+    "quantity": 35,
+    "location": "Zone C"
+  },
+  {
+    "id": "res-225",
+    "name": "Emergency Rations",
+    "category": "food",
+    "quantity": 460,
     "location": "Zone B"
   }
 ]

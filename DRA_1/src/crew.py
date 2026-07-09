@@ -12,12 +12,17 @@ DISPATCHED only once the request is complete. The manager coordinates the
 specialists and writes the final recommendation as a plain chat reply
 (sanitized before display).
 """
+import concurrent.futures
 import time
 
 from crewai import Agent, Crew, LLM, Process, Task
 
 import config
 from src import chat, tools
+
+
+class CrewTimeoutError(TimeoutError):
+    """Raised when the crew exceeds CREW_TIMEOUT_S."""
 
 
 # ------------------------------------------------------------------ LLM
@@ -31,6 +36,9 @@ def make_llm(model: str | None = None) -> LLM:
 
 # --------------------------------------------------------------- agents
 def build_agents(llm):
+    max_iter = max(1, config.CREW_MAX_ITER)
+    rag_iter = max(1, config.CREW_RAG_MAX_ITER)
+
     analysis = Agent(
         role="Analysis Agent",
         goal=("Assess severity, feasibility and conflicts: is the request "
@@ -41,8 +49,9 @@ def build_agents(llm):
         backstory=("A disaster-operations analyst. You reason from the needs "
                    "database, field reports and hub network only, and you flag "
                    "conflicts (e.g. two floods competing for the same boats) "
-                   "explicitly. You never invent field conditions."),
-        llm=llm, verbose=True, allow_delegation=False, max_iter=5,
+                   "explicitly. You never invent field conditions. Call at most "
+                   "2 tools, then answer — do not keep searching."),
+        llm=llm, verbose=True, allow_delegation=False, max_iter=max_iter,
         tools=[tools.query_needs_database, tools.list_all_resources,
                tools.search_field_reports, tools.find_relief_hubs,
                tools.check_rumor_registry],
@@ -53,10 +62,12 @@ def build_agents(llm):
         goal=("Retrieve the most relevant survival-guide sections and vetted "
               "crisis-response guidance for the user's situation and summarise "
               "ONLY what the retrieved text says, with page citations."),
-        backstory=("A documentation specialist. If retrieval returns nothing "
-                   "relevant you say so plainly — you never fabricate guidance "
-                   "that is not in the retrieved text."),
-        llm=llm, verbose=True, allow_delegation=False, max_iter=4,
+        backstory=("A documentation specialist. Call search_survival_guide "
+                   "ONCE with a short query (disaster type + need). Optionally "
+                   "call search_crisis_responses once. Then stop and summarise. "
+                   "Never re-query with slight rephrasings. If retrieval is "
+                   "weak, say so — never fabricate guidance."),
+        llm=llm, verbose=True, allow_delegation=False, max_iter=rag_iter,
         tools=[tools.search_survival_guide, tools.search_crisis_responses],
     )
 
@@ -73,8 +84,9 @@ def build_agents(llm):
                    "(kits and meals are different units — convert explicitly); "
                    "there is NO non-vegetarian food in stock; dietary, "
                    "capacity and fuel claims must come from attributes, never "
-                   "from assumption."),
-        llm=llm, verbose=True, allow_delegation=False, max_iter=5,
+                   "from assumption. For multi-item requests, call "
+                   "assess_resource_coverage once per item, then finish."),
+        llm=llm, verbose=True, allow_delegation=False, max_iter=max_iter,
         tools=[tools.assess_resource_coverage, tools.check_resource_availability,
                tools.list_all_resources, tools.query_needs_database],
     )
@@ -113,28 +125,24 @@ NEW USER MESSAGE:
 
     t_analysis = Task(
         description=context_block + """
-Assess this request. Use query_needs_database (by location and by disaster
-type), search_field_reports (what people on the ground are reporting near this
-location), and find_relief_hubs (safe zones / staging points near the
-location). Report: severity (low/medium/high/critical) with reasoning,
-feasibility, competing ACTIVE requests for the same resources, relevant field
-reports, the nearest suitable relief hub(s), and what HISTORICAL requests for
-similar disasters suggest about realistic quantities. If the user's message
-relays a warning or dramatic claim (dam release, predicted earthquake, mass
-casualties...), run check_rumor_registry on it and flag any match as known
-misinformation. Base every claim on tool output or stated facts.""",
+Assess this request quickly. Prefer at most TWO tool calls total, e.g.
+query_needs_database once and find_relief_hubs once. Skip optional tools
+unless clearly needed. Report: severity (low/medium/high/critical),
+feasibility, competing ACTIVE requests, nearest hub(s) if found, and any
+historical demand insight. If the message relays a dramatic unverified claim
+(dam release, predicted quake...), optionally run check_rumor_registry once.
+Base every claim on tool output or stated facts. Do not keep searching.""",
         expected_output="Structured analysis: severity, feasibility, conflicts, historical insight.",
         agent=analysis,
     )
 
     t_rag = Task(
         description=context_block + """
-Use search_survival_guide to retrieve guidance relevant to this situation
-(disaster type + requested resources, e.g. 'flood safe drinking water'), and
-search_crisis_responses for the vetted response to the specific human
-situation (e.g. 'people stranded on rooftops'). Summarise 2-4 actionable
-points ONLY from the retrieved text, each with its (section, page) citation.
-If nothing relevant was retrieved, state that.""",
+Call search_survival_guide EXACTLY ONCE with a short query of disaster type +
+need (e.g. 'earthquake shelter food'). Optionally call search_crisis_responses
+ONCE for the human situation. Then STOP — do not rephrase and search again.
+Summarise 2-4 actionable points ONLY from retrieved text, each with
+(section, page). If nothing relevant, say so.""",
         expected_output="Bullet guidance with (section, p.X) citations, or a clear 'no relevant guidance found'.",
         agent=rag_agent,
     )
@@ -206,10 +214,13 @@ def _task_callback_factory(obs):
     return _cb
 
 
-def run_crew(user_message: str, memory, obs, model: str | None = None) -> dict:
+def run_crew(user_message: str, memory, obs, model: str | None = None,
+             on_progress=None) -> dict:
     """Run one recommendation pass through the hierarchical crew.
 
     Called only when the request is complete. Returns {"reply", "latency_s"}.
+    on_progress(new_events, elapsed_s) is called while the crew runs so the
+    Streamlit status box can show live steps.
     """
     t0 = time.perf_counter()
     llm = make_llm(model)
@@ -237,8 +248,45 @@ def run_crew(user_message: str, memory, obs, model: str | None = None) -> dict:
     )
 
     obs.decision("manager", "crew_kickoff",
-                 f"process={config.CREW_PROCESS}, message={user_message[:120]}")
-    raw = str(crew.kickoff())
+                 f"process={config.CREW_PROCESS}, timeout={config.CREW_TIMEOUT_S}s, "
+                 f"message={user_message[:120]}")
+
+    def _kickoff():
+        return str(crew.kickoff())
+
+    seen = 0
+    deadline = t0 + config.CREW_TIMEOUT_S
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        fut = pool.submit(_kickoff)
+        while not fut.done():
+            if time.perf_counter() > deadline:
+                obs.error("crew_turn",
+                          TimeoutError(f"crew exceeded {config.CREW_TIMEOUT_S}s"))
+                raise CrewTimeoutError(
+                    f"The response crew exceeded {config.CREW_TIMEOUT_S}s without "
+                    "finishing. Try again, or switch to a smaller/faster Ollama "
+                    "model in Controls."
+                )
+            if on_progress:
+                batch = obs.events[seen:]
+                if batch:
+                    on_progress(batch, time.perf_counter() - t0)
+                    seen = len(obs.events)
+            time.sleep(0.35)
+        try:
+            raw = fut.result(timeout=1)
+        except concurrent.futures.TimeoutError as exc:
+            obs.error("crew_turn",
+                      TimeoutError(f"crew exceeded {config.CREW_TIMEOUT_S}s"))
+            raise CrewTimeoutError(
+                f"The response crew exceeded {config.CREW_TIMEOUT_S}s without "
+                "finishing. Try again, or switch to a smaller/faster Ollama "
+                "model in Controls."
+            ) from exc
+
+    if on_progress and seen < len(obs.events):
+        on_progress(obs.events[seen:], time.perf_counter() - t0)
+
     latency = time.perf_counter() - t0
     obs.prompt_response("crew_turn", user_message, raw, latency)
 

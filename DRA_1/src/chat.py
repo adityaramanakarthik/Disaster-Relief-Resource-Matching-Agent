@@ -98,19 +98,24 @@ _INTAKE_SYSTEM = """You are the intake coordinator of a disaster-relief \
 assistant. In ONE response you must do two jobs:
 1. EXTRACT fields the user has stated (in this message or earlier in the
    conversation). Never guess; use null for anything not stated.
-   - resource_type: what they need (e.g. medicine, water, boats, medical team)
-   - quantity: amount with unit if given (e.g. "5 vials", "2000 litres")
+   - location: place / campus / village / city if stated
+   - resource_type: what they need (e.g. beds, meal kits, water, boats). If
+     they ask for several items, list them briefly in one string.
+   - quantity: amount with unit if given (e.g. "20 beds and 700 meal kits")
    - urgency: only if stated or implied by words like urgent/ASAP/emergency
-2. If any CRITICAL field (location, resource_type, quantity, urgency) is still
-   unknown, write ONE short warm chat message for the user: acknowledge what
-   you understood, then ask for ONLY the missing pieces (bundle into at most 2
-   questions; never re-ask known facts). If someone is in immediate
-   life-threatening danger, tell them to call 112 first. If nothing critical
-   is missing, set "clarify" to null.
-   EVACUATION RULE: when the user asks for transport/vehicles/evacuation for
-   people, and it is not yet known whether anyone is injured or unable to sit,
-   include that question — it decides between ordinary vehicles and an
-   ambulance (stretcher). Record the answer in "constraints".
+2. Clarification rules (strict):
+   - If ANY of location, resource_type, quantity, urgency is still unknown
+     after merging with known facts, write ONE short warm chat message:
+     acknowledge what you understood, then ask ONLY for the missing critical
+     pieces (at most 2 questions; never re-ask known facts).
+   - If all four critical fields are known, set "clarify" to null. Do NOT ask
+     optional follow-ups (injuries, transport, etc.) when the request is
+     already complete — those can wait until after a recommendation.
+   - EVACUATION EXCEPTION: only when the user is asking for transport /
+     vehicles / evacuation AND sitting ability of injured people is unknown,
+     you may ask that one question even if other critical fields are filled.
+   - If someone is in immediate life-threatening danger, tell them to call
+     112 first.
 
 Respond with ONLY this JSON object, no other text:
 {"extracted": {"location":..., "resource_type":..., "quantity":...,
@@ -118,14 +123,26 @@ Respond with ONLY this JSON object, no other text:
  "clarify": "<chat message asking for missing details>" or null}"""
 
 
+class IntakeError(RuntimeError):
+    """Raised when Ollama intake fails or returns unusable output."""
+
+
 def _parse_intake(raw: str) -> tuple[dict, str | None]:
     m = re.search(r"\{.*\}", raw, re.DOTALL)
     if not m:
         return {}, None
+    blob = m.group(0)
     try:
-        data = json.loads(m.group(0))
+        data = json.loads(blob)
     except json.JSONDecodeError:
-        return {}, None
+        # Common local-model failure: trailing commas / single quotes
+        repaired = re.sub(r",\s*}", "}", blob)
+        repaired = re.sub(r",\s*]", "]", repaired)
+        repaired = repaired.replace("'", '"')
+        try:
+            data = json.loads(repaired)
+        except json.JSONDecodeError:
+            return {}, None
     if not isinstance(data, dict):
         return {}, None
     extracted = data.get("extracted")
@@ -133,12 +150,20 @@ def _parse_intake(raw: str) -> tuple[dict, str | None]:
         # model may have returned the flat entity object itself
         extracted = {k: v for k, v in data.items() if k != "clarify"}
     clarify = data.get("clarify")
-    clarify = sanitize(str(clarify)) if clarify else None
+    if clarify in (None, "", "null", "None"):
+        clarify = None
+    else:
+        clarify = sanitize(str(clarify))
     return extracted, clarify
 
 
 def intake(user_message: str, memory, model, obs) -> tuple[dict, str | None]:
-    """One call: update memory slots AND get a clarify question if needed."""
+    """One call: update memory slots AND get a clarify question if needed.
+
+    Raises IntakeError when Ollama is unreachable or returns unusable JSON
+    and no slots could be updated — so the UI can show a real error instead
+    of silently looping on generic clarification.
+    """
     t0 = time.perf_counter()
     notes = f"[Coordinator notes — facts already known: {json.dumps(memory.slots)}]"
     messages = ([{"role": "system", "content": _INTAKE_SYSTEM}]
@@ -148,11 +173,27 @@ def intake(user_message: str, memory, model, obs) -> tuple[dict, str | None]:
         raw = _ollama_chat(messages, model=model, temperature=0.1)
     except Exception as exc:  # noqa: BLE001
         obs.error("intake_agent", exc)
-        return {}, None
-    obs.prompt_response("intake_agent", user_message, raw,
-                        time.perf_counter() - t0)
+        raise IntakeError(
+            f"Ollama intake failed ({type(exc).__name__}: {exc}). "
+            "Check that `ollama serve` is running and the model in Controls "
+            "is pulled."
+        ) from exc
+    latency = time.perf_counter() - t0
+    obs.prompt_response("intake_agent", user_message, raw, latency)
     extracted, clarify = _parse_intake(raw)
+    if not extracted and not clarify and not memory.slots:
+        obs.error("intake_agent",
+                  ValueError(f"unparseable intake JSON: {raw[:240]}"))
+        raise IntakeError(
+            "I couldn't read the intake response as structured data. "
+            "Please restate location, what you need, quantity, and urgency "
+            "in one short message."
+        )
     memory.update_slots(extracted)
+    # If all critical slots are filled, drop optional clarify chatter so we
+    # don't stall the user with extra questions before the crew runs.
+    if not memory.missing_critical():
+        clarify = None
     obs.decision("intake_agent", "slots_updated", json.dumps(memory.slots))
     return extracted, clarify
 
@@ -212,3 +253,41 @@ def followup_reply(user_message: str, memory, model, obs,
     obs.prompt_response("followup_chat", user_message, raw,
                         time.perf_counter() - t0)
     return sanitize(raw)
+
+
+# ---------------------------------------------- conversation topic title
+_TITLE_SYSTEM = """You name disaster-relief support chats. Given the user's \
+message (and any known facts), reply with ONLY a short topic title:
+- 4–8 words, title case
+- no quotes, no trailing punctuation
+- mention location and main need when known
+Examples: Earthquake Relief at IIT Mandi, Flood Rescue in Rishikesh, \
+Urgent Beds and Meal Kits"""
+
+
+def suggest_conversation_title(user_message: str, memory, model,
+                               obs) -> str:
+    """LLM-generated label for the conversation switcher / panel header."""
+    t0 = time.perf_counter()
+    notes = ""
+    if memory.slots:
+        notes = f"\nKnown facts:\n{memory.known_facts_text()}"
+    messages = [
+        {"role": "system", "content": _TITLE_SYSTEM},
+        {"role": "user", "content": f"{user_message.strip()[:600]}{notes}"},
+    ]
+    try:
+        raw = _ollama_chat(messages, model=model, temperature=0.15, timeout=20)
+    except Exception as exc:  # noqa: BLE001
+        obs.error("title_agent", exc)
+        raw = ""
+    if raw:
+        title = sanitize(raw).strip().strip('"').strip("'")
+        title = title.split("\n")[0].strip(" .")
+        if title:
+            obs.prompt_response("title_agent", user_message, title,
+                                time.perf_counter() - t0)
+            return title[:60]
+    # Fallback if Ollama is slow/unavailable
+    snippet = user_message.strip().replace("\n", " ")
+    return snippet[:48] + ("…" if len(snippet) > 48 else "")

@@ -14,18 +14,21 @@ HTML_TEMPLATE = """
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Disaster Relief Request Portal</title>
+  <title>ReliefMatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #07111f;
-      --panel: rgba(255,255,255,0.96);
-      --ink: #15304a;
-      --muted: #64748b;
+      --panel: rgba(18, 35, 58, 0.92);
+      --ink: #e8eef6;
+      --muted: #8fa3b8;
       --accent: #3b9eff;
       --accent-2: #1d6fd8;
       --accent-soft: #7cc4ff;
-      --border: #c5dff5;
-      --panel-tint: #e8f4fc;
+      --border: rgba(59, 158, 255, 0.28);
+      --panel-tint: #12233a;
     }
     * { box-sizing: border-box; }
     body {
@@ -47,51 +50,51 @@ HTML_TEMPLATE = """
       pointer-events: none;
       opacity: 0.16;
     }
-    .shell { max-width: 1400px; margin: 0 auto; background: rgba(255,255,255,0.10); border: 1px solid rgba(124,196,255,0.22); border-radius: 24px; padding: 22px; backdrop-filter: blur(12px); box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+    .shell { max-width: 1400px; margin: 0 auto; background: rgba(10, 22, 40, 0.72); border: 1px solid rgba(124,196,255,0.22); border-radius: 24px; padding: 22px; backdrop-filter: blur(12px); box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
     .hero { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 24px; background: linear-gradient(135deg, #1d6fd8 0%, #3b9eff 55%, #7cc4ff 100%); color: white; border-radius: 22px; margin-bottom: 20px; box-shadow: 0 18px 40px rgba(29,111,216,.35); }
     .hero h1 { margin: 0 0 6px; font-size: 28px; }
     .hero p { margin: 0; opacity: 0.95; }
     .badge { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.22); font-weight: 700; }
     .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
-    .panel { background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(232,244,252,0.97)); border-radius: 20px; padding: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.12); border: 1px solid var(--border); }
+    .panel { background: linear-gradient(135deg, rgba(18,35,58,0.96), rgba(10,22,40,0.94)); border-radius: 20px; padding: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.25); border: 1px solid var(--border); color: var(--ink); }
     .panel h2, .panel h3 { margin-top: 0; color: var(--ink); }
     .muted { color: var(--muted); font-size: 0.95rem; }
     .form-grid { display: grid; gap: 12px; }
     .field { display: grid; gap: 6px; }
     label { font-weight: 700; color: var(--ink); }
-    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #f5faff; font-size: 0.98rem; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(7, 17, 31, 0.85); color: var(--ink); font-size: 0.98rem; }
     textarea { min-height: 82px; resize: vertical; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .chip { padding: 6px 10px; border-radius: 999px; background: #dceefc; color: #0b5d8e; font-size: 0.86rem; font-weight: 700; }
+    .chip { padding: 6px 10px; border-radius: 999px; background: rgba(59,158,255,0.18); color: #7cc4ff; font-size: 0.86rem; font-weight: 700; }
     .urgency { display: flex; gap: 8px; flex-wrap: wrap; }
     .urgency select { max-width: 220px; }
     .button { border: none; border-radius: 999px; padding: 10px 14px; font-weight: 700; cursor: pointer; color: white; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
     .button.secondary { background: linear-gradient(135deg, #5aa8e8, #2b7fd4); }
     .queue { display: grid; gap: 10px; max-height: 320px; overflow: auto; padding-right: 4px; }
-    .request-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: linear-gradient(135deg, #f5faff, #e8f4fc); }
+    .request-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: rgba(18, 35, 58, 0.75); color: var(--ink); }
     .request-card strong { display: block; margin-bottom: 4px; }
-    .progress { width: 100%; height: 8px; background: #dceefc; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress { width: 100%; height: 8px; background: rgba(59,158,255,0.15); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .progress > span { display: block; height: 100%; background: linear-gradient(90deg, #1d6fd8, #7cc4ff); border-radius: inherit; }
-    .processing-section { margin-top: 14px; border-top: 1px solid #c5dff5; padding-top: 14px; }
+    .processing-section { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px; }
     .feed-list { display: grid; gap: 9px; margin-top: 8px; }
-    .feed-card { border: 1px solid #c5dff5; border-radius: 14px; padding: 10px 12px; background: linear-gradient(135deg, #f8fbff, #e8f4fc); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+    .feed-card { border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; background: rgba(18, 35, 58, 0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); color: var(--ink); }
     .feed-card strong { display: block; margin-bottom: 3px; }
     .feed-meta { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 0.77rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .feed-meta.info { color: #1d6fd8; }
-    .feed-meta.success { color: #0b6e99; }
-    .feed-meta.warning { color: #2563eb; }
-    .feed-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: rgba(59,158,255,.15); color: #0b5d8e; font-size: .76rem; font-weight: 700; }
+    .feed-meta.info { color: #7cc4ff; }
+    .feed-meta.success { color: #7cc4ff; }
+    .feed-meta.warning { color: #7cc4ff; }
+    .feed-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: rgba(59,158,255,.15); color: #7cc4ff; font-size: .76rem; font-weight: 700; }
     .status-pill { display: inline-block; padding: 5px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .status-available { background: #dceefc; color: #0b5d8e; }
-    .status-deployed { background: #e8f4fc; color: #1d6fd8; }
-    .resource-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95rem; }
-    .resource-table th, .resource-table td { padding: 10px 8px; border-bottom: 1px solid #c5dff5; text-align: left; }
+    .status-available { background: rgba(59,158,255,0.18); color: #7cc4ff; }
+    .status-deployed { background: rgba(59,158,255,0.12); color: #7cc4ff; }
+    .resource-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95rem; color: var(--ink); }
+    .resource-table th, .resource-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     .resource-table th { color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.75rem; }
     .stack { display: grid; gap: 12px; }
-    .result { margin-top: 16px; border-radius: 16px; padding: 14px; background: linear-gradient(135deg, #e8f4fc, #f5faff); border: 1px solid #7cc4ff; }
+    .result { margin-top: 16px; border-radius: 16px; padding: 14px; background: rgba(18, 35, 58, 0.85); border: 1px solid #7cc4ff; color: var(--ink); }
     .result h3 { margin: 0 0 6px; }
     .log-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
-    .action-card { border: 1px solid var(--border); border-radius: 16px; padding: 12px; background: linear-gradient(135deg, #f5faff, #e8f4fc); }
+    .action-card { border: 1px solid var(--border); border-radius: 16px; padding: 12px; background: rgba(18, 35, 58, 0.75); color: var(--ink); }
     .site-nav {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 14px; padding: 10px 14px;
@@ -99,9 +102,10 @@ HTML_TEMPLATE = """
       border-radius: 14px;
     }
     .site-nav .nav-brand {
-      color: #f7fafc; font-weight: 800; letter-spacing: 0.04em; text-decoration: none; font-size: 1rem;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      color: #f7fafc; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; font-size: 1.35rem;
     }
-    .site-nav .nav-brand span { color: #7cc4ff; }
+    .site-nav .nav-brand span { color: #7cc4ff; font-weight: 700; }
     .site-nav .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .site-nav a.nav-link {
       color: #c5dff5; text-decoration: none; font-size: 0.86rem; font-weight: 700;
@@ -147,7 +151,7 @@ HTML_TEMPLATE = """
 <body>
   <div class="shell">
     <nav class="site-nav" aria-label="ReliefMatch apps">
-      <a class="nav-brand" href="http://localhost:8080" target="_self">Relief<span>Match</span></a>
+      <a class="nav-brand" href="http://localhost:8080" target="_self">RELIEF<span>MATCH</span></a>
       <div class="nav-links">
         <a class="nav-link" href="http://localhost:8080" target="_self">Home</a>
         <a class="nav-link" href="http://localhost:8501" target="_self">Individuals</a>
@@ -163,7 +167,7 @@ HTML_TEMPLATE = """
 
     <div class="hero">
       <div>
-        <h1>🚑 Disaster Relief Request Portal</h1>
+        <h1>Disaster Relief Request Portal</h1>
         <p>Grounded by a live resource database, this command-center view tracks incoming requests and active inventory in real time.</p>
       </div>
       <div class="badge">⚡ Live Operations</div>
@@ -358,7 +362,7 @@ HTML_TEMPLATE = """
     {% endif %}
 
     <div class="site-footer">
-      ReliefMatch ·
+      RELIEFMATCH ·
       <a href="http://localhost:8080" target="_self">Home</a>
       <a href="http://localhost:8501" target="_self">Individuals</a>
       <a href="http://localhost:5050" target="_self">Organizations</a>

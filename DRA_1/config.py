@@ -17,6 +17,13 @@ LLM_TEMPERATURE = 0.2          # low temperature -> fewer hallucinations
 # "hierarchical" (spec default) or "sequential" (faster / more reliable on
 # small local models that struggle with hierarchical delegation).
 CREW_PROCESS = os.getenv("CREW_PROCESS", "sequential")
+# Hard cap so a stuck agent loop cannot freeze the chat forever.
+CREW_TIMEOUT_S = int(os.getenv("CREW_TIMEOUT_S", "180"))
+# Per-agent tool/reasoning iterations (lower = less looping on small models).
+CREW_MAX_ITER = int(os.getenv("CREW_MAX_ITER", "3"))
+CREW_RAG_MAX_ITER = int(os.getenv("CREW_RAG_MAX_ITER", "2"))
+# Recommendation engine: "fast" (tools + 1 Ollama) or "crew" (full CrewAI).
+RECOMMEND_MODE = os.getenv("RECOMMEND_MODE", "fast").lower()
 
 # --- Data ---
 RESOURCES_PATH = DATA_DIR / "resources.json"

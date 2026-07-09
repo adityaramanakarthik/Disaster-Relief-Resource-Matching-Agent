@@ -107,9 +107,8 @@ def validate_reply(reply: str) -> tuple[str, list[str]]:
         if not any(t in phrase for t in known):
             warnings.append(f"Unverified resource mention: '{phrase}'")
 
-    if warnings:
-        reply += ("\n\n_Note: some items above could not be verified against "
-                  "current inventory — please treat them as unconfirmed._")
+    # Keep warnings in the Agents/Status feed only — do not append scary
+    # footers into the user-facing chat bubble.
     return reply, warnings
 
 

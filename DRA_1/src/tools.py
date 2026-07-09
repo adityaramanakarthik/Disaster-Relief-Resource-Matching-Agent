@@ -68,15 +68,36 @@ def assess_resource_coverage(resource_type: str, quantity: str) -> str:
     t0 = time.perf_counter()
 
     q = quantity.lower().replace(",", "")
-    nums = _re.findall(r"\d+\.?\d*", q)
-    if not nums:
+    # Pull (number, unit-ish token) pairs so "20 beds and 700 meal kits"
+    # can pick the amount that matches resource_type.
+    pairs = _re.findall(r"(\d+\.?\d*)\s*([a-z]+)?", q)
+    if not pairs:
         return ("Could not parse a number from the requested quantity. "
                 "Ask the user to restate the amount.")
-    n = float(nums[0])
+
+    rt = resource_type.strip().lower().rstrip("s")
+    n = float(pairs[0][0])
+    for amount, unit_hint in pairs:
+        hint = (unit_hint or "").lower()
+        if not hint:
+            continue
+        if ("bed" in rt or rt == "cot") and hint.startswith("bed"):
+            n = float(amount)
+            break
+        if rt in ("food", "meal", "kit", "ration") and hint.startswith(
+                ("meal", "kit", "food", "ration")):
+            n = float(amount)
+            break
+        if rt == "water" and hint.startswith(("water", "litre", "liter", "l")):
+            n = float(amount)
+            break
+        if hint.startswith(rt) or rt.startswith(hint.rstrip("s")):
+            n = float(amount)
+            break
+
     days_m = _re.search(r"for\s+(\d+)\s*day", q)
     days = int(days_m.group(1)) if days_m else 1
 
-    rt = resource_type.strip().lower().rstrip("s")
     data = _load(config.RESOURCES_PATH)
     matches = [r for r in data["resources"]
                if rt in r["type"].lower() or rt in r["name"].lower()]
@@ -90,6 +111,11 @@ def assess_resource_coverage(resource_type: str, quantity: str) -> str:
     is_people = any(w in q for w in (
         "people", "person", "of us", "of them", "passenger", "evacuee",
         "member", "adult", "villagers", "family of", "patients"))
+    # Only treat as meal-count when THIS resource is food — not when the
+    # shared quantity string also mentions meal kits alongside beds/etc.
+    foodish = rt in ("food", "meal", "kit", "ration")
+    wants_meals = foodish and bool(_re.search(r"\bmeals?\b", q)) and not bool(
+        _re.search(r"\b(?:meal\s+)?kits?\b", q))
 
     reports = []
     for r in matches:
@@ -97,7 +123,7 @@ def assess_resource_coverage(resource_type: str, quantity: str) -> str:
         stock, unit = r["quantity_available"], r["unit"]
         needed, calc = None, ""
 
-        if "meal" in q and attrs.get("meals_per_kit"):
+        if wants_meals and attrs.get("meals_per_kit"):
             per = attrs["meals_per_kit"]
             needed = math.ceil(n / per)
             calc = (f"{int(n)} meals ÷ {per} meals/kit = {needed} kits "
