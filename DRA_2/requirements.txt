@@ -1,4 +1,3 @@
-pytest>=8.0.0
-pydantic>=2.7.0
-requests>=2.31.0
-flask>=3.0.0
+# Point to the unified root requirements (DRA_1 + DRA_2).
+# Prefer installing from the repo root: python install.py
+-r ../requirements.txt

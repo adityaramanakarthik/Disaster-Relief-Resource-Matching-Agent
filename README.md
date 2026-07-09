@@ -17,7 +17,7 @@ This repository unifies two complementary interfaces behind one landing page:
 
 ## Prerequisites
 
-1. **Python 3.10+**
+1. **Python 3.10+** (required by CrewAI / DRA_1; 3.11 or 3.12 recommended)
 2. **[Ollama](https://ollama.com/)** running locally (`http://localhost:11434`) with a model pulled, e.g.:
    ```bash
    ollama pull llama3.1:8b
@@ -25,17 +25,30 @@ This repository unifies two complementary interfaces behind one landing page:
    ollama pull llama3.2
    ollama serve
    ```
-3. Optional: copy `DRA_2/.env.example` to `DRA_2/.env` and adjust model/endpoint.
+3. Optional: copy `DRA_2/.env.example` to `DRA_2/.env` and adjust model/endpoint (the installer does this automatically if missing).
 
-## Setup
+## Install
+
+One command installs **all** DRA_1 + DRA_2 dependencies into a root `.venv` and copies `DRA_2/.env.example` → `DRA_2/.env` if needed:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+./install.sh
+# or: python3.12 install.py
 ```
 
-You can also install each app’s deps separately via `DRA_1/requirements.txt` and `DRA_2/requirements.txt`.
+Fresh reinstall:
+
+```bash
+./install.sh --recreate
+```
+
+Then activate the venv:
+
+```bash
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+```
+
+`requirements.txt` at the repo root is the single source of truth (union of every DRA_1 + DRA_2 package). `DRA_1/requirements.txt` and `DRA_2/requirements.txt` both include it.
 
 ## Run (launcher)
 
@@ -78,9 +91,11 @@ cd DRA_2 && python app.py
 ├── landing/          # Product landing page
 ├── DRA_1/            # Streamlit conversational agent (individuals)
 ├── DRA_2/            # Flask resource portal (organizations)
+├── install.py        # Creates .venv + installs all deps
+├── install.sh        # Thin shell wrapper for install
 ├── start.py          # Launches landing + both apps
-├── start.sh          # Thin shell wrapper
-└── requirements.txt  # Combined dependencies
+├── start.sh          # Thin shell wrapper for start
+└── requirements.txt  # Unified DRA_1 + DRA_2 dependencies
 ```
 
 See [DRA_1/README.md](DRA_1/README.md) and [DRA_2/README.md](DRA_2/README.md) for architecture, guardrails, and tests.

@@ -1,16 +1,23 @@
-# Combined dependencies for DRA_1 (Streamlit) + DRA_2 (Flask) + landing launcher
-# Prefer installing into a single root venv for the unified demo.
+# Unified dependencies for ReliefMatch (DRA_1 + DRA_2 + launcher).
+# Install once from the repo root:  python install.py  |  ./install.sh
+#
+# Includes every package declared by DRA_1 and DRA_2.
 
-# DRA_1 — conversational agent (individuals)
+# --- DRA_1: Streamlit conversational agent (individuals) ---
 crewai>=0.80.0
 streamlit>=1.36.0
 sentence-transformers>=3.0.0
 chromadb>=0.5.0
 pypdf>=4.2.0
-numpy>=1.26.0
+# Keep NumPy 1.x for torch / sentence-transformers binary compatibility.
+numpy>=1.26.0,<2
 
-# DRA_2 — operations portal (organizations)
+# --- DRA_2: Flask operations portal (organizations) ---
 pytest>=8.0.0
 pydantic>=2.7.0
 requests>=2.31.0
 flask>=3.0.0
+
+# --- Shared / install stability ---
+# Prefer a cryptography release with prebuilt wheels (avoids Rust toolchain builds).
+cryptography>=42,<49
