@@ -3,8 +3,12 @@ toolbarMode = "minimal"
 showErrorDetails = false
 
 [theme]
-base = "dark"
-primaryColor = "#4fc3f7"
+base = "light"
+primaryColor = "#1d6fd8"
+backgroundColor = "#f0f7ff"
+secondaryBackgroundColor = "#dceefc"
+textColor = "#15304a"
+font = "sans serif"
 
 [browser]
 gatherUsageStats = false

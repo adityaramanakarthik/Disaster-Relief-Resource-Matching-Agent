@@ -9,13 +9,14 @@ CACHE_DIR = BASE_DIR / ".cache"
 
 # --- LLM (Ollama) ---
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "ollama/llama3.1:8b")
+# Prefer a model that is commonly pulled locally; override via OLLAMA_MODEL.
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "ollama/llama3.2:latest")
 LLM_TEMPERATURE = 0.2          # low temperature -> fewer hallucinations
 
 # --- Crew ---
-# "hierarchical" (spec default) or "sequential" (fallback if the local model
-# struggles with hierarchical delegation/function-calling).
-CREW_PROCESS = os.getenv("CREW_PROCESS", "hierarchical")
+# "hierarchical" (spec default) or "sequential" (faster / more reliable on
+# small local models that struggle with hierarchical delegation).
+CREW_PROCESS = os.getenv("CREW_PROCESS", "sequential")
 
 # --- Data ---
 RESOURCES_PATH = DATA_DIR / "resources.json"

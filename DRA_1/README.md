@@ -1,5 +1,9 @@
 # AI Disaster Relief Resource Allocation Agent
 
+**Authors:** Aditya Ramana Karthik (155), Divyansh Kaushik (173), Ghanshyam Saraswat (109)
+
+Property of the authors above, in partial fulfillment of the requirements of HIMSHIKHAR 2026 at IIT Mandi with MASAI SCHOOL.
+
 A conversational AI chatbot for disaster-relief resource allocation. It gathers
 missing information through natural dialogue, reasons with a **CrewAI
 hierarchical multi-agent system** on a **local Ollama LLM**, retrieves guidance

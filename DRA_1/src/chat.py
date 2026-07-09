@@ -17,7 +17,7 @@ import config
 
 # ------------------------------------------------------------------ ollama
 def _ollama_chat(messages: list[dict], model: str | None = None,
-                 temperature: float = 0.2, timeout: int = 180) -> str:
+                 temperature: float = 0.2, timeout: int = 90) -> str:
     name = (model or config.OLLAMA_MODEL).split("/", 1)[-1]
     payload = {
         "model": name,

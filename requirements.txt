@@ -5,6 +5,10 @@
 
 # --- DRA_1: Streamlit conversational agent (individuals) ---
 crewai>=0.80.0
+# CrewAI Ollama path requires LiteLLM; keep versions compatible with crewai 1.x.
+litellm>=1.40.0,<1.80
+openai~=1.83.0
+tokenizers~=0.20.3
 streamlit>=1.36.0
 sentence-transformers>=3.0.0
 chromadb>=0.5.0

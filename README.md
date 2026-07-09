@@ -2,12 +2,20 @@
 
 AI-assisted matching of disaster relief **needs** to available **resources**, with humans in the loop for sensitive decisions.
 
+## Authors
+
+- Aditya Ramana Karthik (155)
+- Divyansh Kaushik (173)
+- Ghanshyam Saraswat (109)
+
+Property of Aditya Ramana Karthik (155), Divyansh Kaushik (173), and Ghanshyam Saraswat (109), in partial fulfillment of the requirements of **HIMSHIKHAR 2026** at **IIT Mandi** with **MASAI SCHOOL**.
+
 This repository unifies two complementary interfaces behind one landing page:
 
 | Path | Audience | Stack | Port |
 |------|----------|-------|------|
 | [DRA_1](DRA_1/) | **Individuals** who need help | Streamlit chat agent | `8501` |
-| [DRA_2](DRA_2/) | **Organizations** managing inventory & requests | Flask operations portal | `5000` |
+| [DRA_2](DRA_2/) | **Organizations** managing inventory & requests | Flask operations portal | `5050` |
 | [landing](landing/) | Product overview & entry | Static page | `8080` |
 
 ## Who it's for
@@ -59,13 +67,13 @@ python start.py
 # or: ./start.sh
 ```
 
-This starts:
+This starts three apps (linked to each other, no proxy):
 
-1. **Landing page** → http://localhost:8080  
+1. **Landing** → http://localhost:8080  
 2. **Individuals (DRA_1)** → http://localhost:8501  
-3. **Organizations (DRA_2)** → http://localhost:5000  
+3. **Organizations (DRA_2)** → http://localhost:5050  
 
-Open the landing page, pick your audience, and follow the CTA. Press `Ctrl+C` in the terminal to stop all three processes.
+Press `Ctrl+C` to stop all three.
 
 ### Run apps separately
 
@@ -99,3 +107,7 @@ cd DRA_2 && python app.py
 ```
 
 See [DRA_1/README.md](DRA_1/README.md) and [DRA_2/README.md](DRA_2/README.md) for architecture, guardrails, and tests.
+
+## License / academic notice
+
+This project is submitted in partial fulfillment of the requirements of HIMSHIKHAR 2026 at IIT Mandi with MASAI SCHOOL. See [AUTHORS.md](AUTHORS.md).

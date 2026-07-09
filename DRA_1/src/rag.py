@@ -27,10 +27,6 @@ import hashlib
 import re
 import time
 
-import chromadb
-import numpy as np
-from sentence_transformers import SentenceTransformer
-
 import config
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9•\-])")
@@ -38,6 +34,12 @@ _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9•\-])")
 
 class KnowledgeBase:
     def __init__(self, obs=None):
+        # Heavy ML deps load only when the KB is first built (first chat turn).
+        import chromadb
+        import numpy as np
+        from sentence_transformers import SentenceTransformer
+
+        self._np = np
         self.obs = obs
         self.model = SentenceTransformer(config.EMBEDDING_MODEL)
         self.client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
@@ -56,8 +58,8 @@ class KnowledgeBase:
         if len(sents) <= 1:
             return [text] if text.strip() else []
         emb = self.model.encode(sents, normalize_embeddings=True)
-        sims = np.sum(emb[:-1] * emb[1:], axis=1)
-        threshold = np.percentile(sims, 100 - config.SEMANTIC_BREAKPOINT_PERCENTILE)
+        sims = self._np.sum(emb[:-1] * emb[1:], axis=1)
+        threshold = self._np.percentile(sims, 100 - config.SEMANTIC_BREAKPOINT_PERCENTILE)
         breakpoints = {i for i, s in enumerate(sims) if s < threshold}
 
         chunks, current = [], []

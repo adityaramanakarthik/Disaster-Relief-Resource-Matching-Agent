@@ -12,14 +12,13 @@
       --navy-950: #06101c;
       --navy-900: #0a1628;
       --navy-800: #12233a;
-      --navy-700: #1a3352;
-      --amber: #e8a317;
-      --amber-bright: #f5c542;
-      --amber-dim: rgba(232, 163, 23, 0.15);
+      --blue: #3b9eff;
+      --blue-bright: #7cc4ff;
+      --blue-deep: #1d6fd8;
       --ink: #e8eef6;
       --muted: #8fa3b8;
       --white: #f7fafc;
-      --line: rgba(232, 163, 23, 0.28);
+      --line: rgba(59, 158, 255, 0.32);
       --font-display: "Bebas Neue", Impact, sans-serif;
       --font-body: "Source Sans 3", "Segoe UI", sans-serif;
     }
@@ -37,15 +36,14 @@
       overflow-x: hidden;
     }
 
-    /* Atmosphere */
     .bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       background:
-        radial-gradient(ellipse 90% 60% at 15% -10%, rgba(232, 163, 23, 0.22) 0%, transparent 55%),
-        radial-gradient(ellipse 70% 50% at 95% 20%, rgba(26, 80, 140, 0.35) 0%, transparent 50%),
-        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(10, 40, 70, 0.5) 0%, transparent 55%),
+        radial-gradient(ellipse 90% 60% at 15% -10%, rgba(59, 158, 255, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 95% 20%, rgba(29, 111, 216, 0.28) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(10, 40, 70, 0.55) 0%, transparent 55%),
         linear-gradient(165deg, #07111f 0%, #0c1a2e 45%, #061018 100%);
     }
 
@@ -69,13 +67,63 @@
       padding: 0 24px 80px;
     }
 
-    /* Hero — one composition */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 0 0;
+      animation: rise 0.6s ease-out both;
+    }
+
+    .site-nav .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .site-nav .nav-brand span { color: var(--blue-bright); }
+
+    .site-nav .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-nav .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .site-nav .nav-link:hover {
+      color: var(--blue-bright);
+      border-color: rgba(124, 196, 255, 0.35);
+      background: rgba(59, 158, 255, 0.1);
+    }
+
+    .site-nav .nav-link.here {
+      color: var(--white);
+      border-color: rgba(124, 196, 255, 0.45);
+      background: rgba(59, 158, 255, 0.16);
+    }
+
     .hero {
-      min-height: 100vh;
+      min-height: calc(100vh - 72px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 72px 0 64px;
+      padding: 48px 0 64px;
       animation: rise 0.9s ease-out both;
     }
 
@@ -89,7 +137,7 @@
     }
 
     .brand span {
-      color: var(--amber);
+      color: var(--blue-bright);
     }
 
     .hero-line {
@@ -134,25 +182,25 @@
     }
 
     .btn-primary {
-      background: var(--amber);
-      color: var(--navy-950);
-      box-shadow: 0 8px 28px rgba(232, 163, 23, 0.35);
+      background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+      color: var(--white);
+      box-shadow: 0 8px 28px rgba(59, 158, 255, 0.35);
     }
 
     .btn-primary:hover {
-      background: var(--amber-bright);
-      box-shadow: 0 12px 32px rgba(232, 163, 23, 0.45);
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      box-shadow: 0 12px 32px rgba(59, 158, 255, 0.45);
     }
 
     .btn-ghost {
       background: transparent;
       color: var(--white);
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(124, 196, 255, 0.45);
     }
 
     .btn-ghost:hover {
-      border-color: var(--amber);
-      color: var(--amber-bright);
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
     }
 
     .scroll-hint {
@@ -164,7 +212,6 @@
       animation: pulse 2.4s ease-in-out infinite;
     }
 
-    /* Sections */
     section {
       padding: 72px 0 0;
       animation: rise 0.8s ease-out both;
@@ -175,7 +222,7 @@
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--blue-bright);
       margin-bottom: 12px;
     }
 
@@ -195,7 +242,6 @@
       margin-bottom: 36px;
     }
 
-    /* Audience paths — interaction containers, not decorative cards */
     .paths {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -211,15 +257,15 @@
       flex-direction: column;
       gap: 14px;
       padding: 28px 26px;
-      background: linear-gradient(145deg, rgba(18, 35, 58, 0.9), rgba(10, 22, 40, 0.95));
+      background: linear-gradient(145deg, rgba(18, 45, 78, 0.9), rgba(10, 28, 52, 0.95));
       border: 1px solid var(--line);
       border-radius: 6px;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .path:hover {
-      border-color: var(--amber);
-      box-shadow: 0 0 0 1px rgba(232, 163, 23, 0.2), 0 16px 40px rgba(0, 0, 0, 0.35);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1px rgba(59, 158, 255, 0.25), 0 16px 40px rgba(0, 0, 0, 0.35);
     }
 
     .path h3 {
@@ -240,7 +286,7 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--blue-bright);
     }
 
     .path .btn {
@@ -248,7 +294,6 @@
       margin-top: 8px;
     }
 
-    /* How to use */
     .steps {
       list-style: none;
       display: grid;
@@ -272,7 +317,7 @@
       font-family: var(--font-display);
       font-size: 1.6rem;
       letter-spacing: 0.04em;
-      color: var(--amber);
+      color: var(--blue-bright);
       line-height: 1;
       padding-top: 2px;
     }
@@ -298,11 +343,26 @@
     }
 
     footer a {
-      color: var(--amber);
+      color: var(--blue-bright);
       text-decoration: none;
     }
 
     footer a:hover { text-decoration: underline; }
+
+    footer .authors {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #a8bdd0;
+      line-height: 1.5;
+    }
+
+    footer .attribution {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: #7a90a8;
+      line-height: 1.45;
+      max-width: 42rem;
+    }
 
     @keyframes rise {
       from { opacity: 0; transform: translateY(18px); }
@@ -326,6 +386,15 @@
   <div class="bg" aria-hidden="true"></div>
 
   <div class="wrap">
+    <nav class="site-nav" aria-label="ReliefMatch apps">
+      <a class="nav-brand" href="http://localhost:8080" target="_self">Relief<span>Match</span></a>
+      <div class="nav-links">
+        <a class="nav-link here" href="http://localhost:8080" target="_self">Home</a>
+        <a class="nav-link" href="http://localhost:8501" target="_self">Individuals</a>
+        <a class="nav-link" href="http://localhost:5050" target="_self">Organizations</a>
+      </div>
+    </nav>
+
     <header class="hero">
       <p class="brand">Relief<span>Match</span></p>
       <p class="hero-line">Disaster Relief Resource-Matching Agent</p>
@@ -354,7 +423,7 @@
             Chat with the relief agent. Describe what’s happening — location, supplies, quantity, urgency —
             and get grounded recommendations from inventory plus survival guidance.
           </p>
-          <a class="btn btn-primary" href="http://localhost:8501" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="http://localhost:8501" target="_self">
             Open individual assistant →
           </a>
         </article>
@@ -366,7 +435,7 @@
             Operate the request queue and live inventory. Submit support requests, add or remove stock,
             and watch the matching engine allocate resources in real time.
           </p>
-          <a class="btn btn-primary" href="http://localhost:5000" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="http://localhost:5050" target="_self">
             Open operations portal →
           </a>
         </article>
@@ -401,7 +470,7 @@
         <li>
           <div>
             <strong>Choose your path</strong>
-            <span>Individuals → chat on port 8501. Organizations → portal on port 5000.</span>
+            <span>Individuals → http://localhost:8501. Organizations → http://localhost:5050.</span>
           </div>
         </li>
       </ol>
@@ -410,8 +479,16 @@
     <footer>
       <p>
         ReliefMatch — Disaster Relief Resource-Matching Agent.
-        Apps: <a href="http://localhost:8501">individuals</a> ·
-        <a href="http://localhost:5000">organizations</a>
+        <a href="http://localhost:8080" target="_self">Home</a> ·
+        <a href="http://localhost:8501" target="_self">Individuals</a> ·
+        <a href="http://localhost:5050" target="_self">Organizations</a>
+      </p>
+      <p class="authors">
+        Authors: Aditya Ramana Karthik (155), Divyansh Kaushik (173), Ghanshyam Saraswat (109)
+      </p>
+      <p class="attribution">
+        Property of Aditya Ramana Karthik (155), Divyansh Kaushik (173), and Ghanshyam Saraswat (109),
+        in partial fulfillment of the requirements of HIMSHIKHAR 2026 at IIT Mandi with MASAI SCHOOL.
       </p>
     </footer>
   </div>

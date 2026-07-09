@@ -16,12 +16,25 @@ HTML_TEMPLATE = """
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Disaster Relief Request Portal</title>
   <style>
-    :root { --bg: #07111f; --panel: rgba(255,255,255,0.95); --ink: #15304a; --muted: #64748b; --accent: #0ea5e9; --accent-2: #10b981; --danger: #f97316; --border: #dce7f2; }
+    :root {
+      --bg: #07111f;
+      --panel: rgba(255,255,255,0.96);
+      --ink: #15304a;
+      --muted: #64748b;
+      --accent: #3b9eff;
+      --accent-2: #1d6fd8;
+      --accent-soft: #7cc4ff;
+      --border: #c5dff5;
+      --panel-tint: #e8f4fc;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: radial-gradient(circle at top left, #1f4d73 0%, #08111d 45%, #040814 100%);
+      background:
+        radial-gradient(circle at top left, rgba(59,158,255,0.35) 0%, transparent 42%),
+        radial-gradient(circle at top right, rgba(29,111,216,0.28) 0%, transparent 40%),
+        linear-gradient(165deg, #0a1628 0%, #0c1a2e 45%, #061018 100%);
       color: var(--ink);
       min-height: 100vh;
       padding: 24px;
@@ -34,55 +47,120 @@ HTML_TEMPLATE = """
       pointer-events: none;
       opacity: 0.16;
     }
-    .shell { max-width: 1400px; margin: 0 auto; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.16); border-radius: 24px; padding: 22px; backdrop-filter: blur(12px); box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
-    .hero { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 24px; background: linear-gradient(135deg, #ff7a18, #ff4d6d 35%, #2563eb 100%); color: white; border-radius: 22px; margin-bottom: 20px; box-shadow: 0 18px 40px rgba(37,99,235,.25); }
+    .shell { max-width: 1400px; margin: 0 auto; background: rgba(255,255,255,0.10); border: 1px solid rgba(124,196,255,0.22); border-radius: 24px; padding: 22px; backdrop-filter: blur(12px); box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+    .hero { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 24px; background: linear-gradient(135deg, #1d6fd8 0%, #3b9eff 55%, #7cc4ff 100%); color: white; border-radius: 22px; margin-bottom: 20px; box-shadow: 0 18px 40px rgba(29,111,216,.35); }
     .hero h1 { margin: 0 0 6px; font-size: 28px; }
     .hero p { margin: 0; opacity: 0.95; }
-    .badge { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.2); font-weight: 700; }
+    .badge { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.22); font-weight: 700; }
     .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
-    .panel { background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(242,248,255,0.97)); border-radius: 20px; padding: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.12); border: 1px solid var(--border); }
-    .panel h2, .panel h3 { margin-top: 0; }
+    .panel { background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(232,244,252,0.97)); border-radius: 20px; padding: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.12); border: 1px solid var(--border); }
+    .panel h2, .panel h3 { margin-top: 0; color: var(--ink); }
     .muted { color: var(--muted); font-size: 0.95rem; }
     .form-grid { display: grid; gap: 12px; }
     .field { display: grid; gap: 6px; }
     label { font-weight: 700; color: var(--ink); }
-    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #f8fbff; font-size: 0.98rem; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #f5faff; font-size: 0.98rem; }
     textarea { min-height: 82px; resize: vertical; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .chip { padding: 6px 10px; border-radius: 999px; background: #e6f4ff; color: #0b5d8e; font-size: 0.86rem; font-weight: 700; }
+    .chip { padding: 6px 10px; border-radius: 999px; background: #dceefc; color: #0b5d8e; font-size: 0.86rem; font-weight: 700; }
     .urgency { display: flex; gap: 8px; flex-wrap: wrap; }
     .urgency select { max-width: 220px; }
-    .button { border: none; border-radius: 999px; padding: 10px 14px; font-weight: 700; cursor: pointer; color: white; background: linear-gradient(135deg, var(--accent), #2563eb); }
-    .button.secondary { background: linear-gradient(135deg, var(--accent-2), #059669); }
+    .button { border: none; border-radius: 999px; padding: 10px 14px; font-weight: 700; cursor: pointer; color: white; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .button.secondary { background: linear-gradient(135deg, #5aa8e8, #2b7fd4); }
     .queue { display: grid; gap: 10px; max-height: 320px; overflow: auto; padding-right: 4px; }
-    .request-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: linear-gradient(135deg, #f9fcff, #edf6ff); }
+    .request-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: linear-gradient(135deg, #f5faff, #e8f4fc); }
     .request-card strong { display: block; margin-bottom: 4px; }
-    .progress { width: 100%; height: 8px; background: #e5eef7; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .progress > span { display: block; height: 100%; background: linear-gradient(90deg, #ff7a18, #10b981); border-radius: inherit; }
-    .processing-section { margin-top: 14px; border-top: 1px solid #e3ecf7; padding-top: 14px; }
+    .progress { width: 100%; height: 8px; background: #dceefc; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress > span { display: block; height: 100%; background: linear-gradient(90deg, #1d6fd8, #7cc4ff); border-radius: inherit; }
+    .processing-section { margin-top: 14px; border-top: 1px solid #c5dff5; padding-top: 14px; }
     .feed-list { display: grid; gap: 9px; margin-top: 8px; }
-    .feed-card { border: 1px solid #e3ecf7; border-radius: 14px; padding: 10px 12px; background: linear-gradient(135deg, #fffdf8, #f6fbff); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+    .feed-card { border: 1px solid #c5dff5; border-radius: 14px; padding: 10px 12px; background: linear-gradient(135deg, #f8fbff, #e8f4fc); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
     .feed-card strong { display: block; margin-bottom: 3px; }
     .feed-meta { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 0.77rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .feed-meta.info { color: #2563eb; }
-    .feed-meta.success { color: #0f766e; }
-    .feed-meta.warning { color: #c2410c; }
-    .feed-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: rgba(37,99,235,.12); font-size: .76rem; font-weight: 700; }
+    .feed-meta.info { color: #1d6fd8; }
+    .feed-meta.success { color: #0b6e99; }
+    .feed-meta.warning { color: #2563eb; }
+    .feed-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: rgba(59,158,255,.15); color: #0b5d8e; font-size: .76rem; font-weight: 700; }
     .status-pill { display: inline-block; padding: 5px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .status-available { background: #eafbf4; color: #137a4d; }
-    .status-deployed { background: #fff4e6; color: #a65c00; }
+    .status-available { background: #dceefc; color: #0b5d8e; }
+    .status-deployed { background: #e8f4fc; color: #1d6fd8; }
     .resource-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95rem; }
-    .resource-table th, .resource-table td { padding: 10px 8px; border-bottom: 1px solid #e7eef6; text-align: left; }
+    .resource-table th, .resource-table td { padding: 10px 8px; border-bottom: 1px solid #c5dff5; text-align: left; }
     .resource-table th { color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.75rem; }
     .stack { display: grid; gap: 12px; }
-    .result { margin-top: 16px; border-radius: 16px; padding: 14px; background: linear-gradient(135deg, #ecfdf5, #f5fff8); border: 1px solid #abefc6; }
+    .result { margin-top: 16px; border-radius: 16px; padding: 14px; background: linear-gradient(135deg, #e8f4fc, #f5faff); border: 1px solid #7cc4ff; }
     .result h3 { margin: 0 0 6px; }
     .log-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
-    .action-card { border: 1px solid var(--border); border-radius: 16px; padding: 12px; background: linear-gradient(135deg, #f8fbff, #eef7ff); }
+    .action-card { border: 1px solid var(--border); border-radius: 16px; padding: 12px; background: linear-gradient(135deg, #f5faff, #e8f4fc); }
+    .site-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; padding: 10px 14px;
+      background: rgba(10, 22, 40, 0.55); border: 1px solid rgba(124, 196, 255, 0.28);
+      border-radius: 14px;
+    }
+    .site-nav .nav-brand {
+      color: #f7fafc; font-weight: 800; letter-spacing: 0.04em; text-decoration: none; font-size: 1rem;
+    }
+    .site-nav .nav-brand span { color: #7cc4ff; }
+    .site-nav .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .site-nav a.nav-link {
+      color: #c5dff5; text-decoration: none; font-size: 0.86rem; font-weight: 700;
+      padding: 7px 11px; border-radius: 8px; border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .site-nav a.nav-link:hover {
+      color: #7cc4ff; border-color: rgba(124, 196, 255, 0.4); background: rgba(59, 158, 255, 0.12);
+    }
+    .site-nav a.nav-link.here {
+      color: #fff; background: linear-gradient(135deg, #3b9eff, #1d6fd8); border-color: transparent;
+    }
+    .site-footer {
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(124, 196, 255, 0.25);
+      color: #c5dff5; font-size: 0.88rem;
+    }
+    .site-footer a { color: #7cc4ff; font-weight: 700; text-decoration: none; margin: 0 4px; }
+    .site-footer a:hover { text-decoration: underline; }
+    .site-footer .authors {
+      margin-top: 8px; font-size: 0.78rem; color: #a8bdd0; line-height: 1.45;
+    }
+    .site-footer .attribution {
+      margin-top: 6px; font-size: 0.72rem; color: #8fa3b8; line-height: 1.4; max-width: 52rem;
+    }
+    .audience-note {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(124, 196, 255, 0.45);
+      background: rgba(10, 22, 40, 0.55);
+      color: #dceefc;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .audience-note a {
+      color: #7cc4ff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .audience-note a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="shell">
+    <nav class="site-nav" aria-label="ReliefMatch apps">
+      <a class="nav-brand" href="http://localhost:8080" target="_self">Relief<span>Match</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="http://localhost:8080" target="_self">Home</a>
+        <a class="nav-link" href="http://localhost:8501" target="_self">Individuals</a>
+        <a class="nav-link here" href="http://localhost:5050" target="_self">Organizations</a>
+      </div>
+    </nav>
+
+    <div class="audience-note">
+      This portal is for <strong>organizations managing resources and requests</strong> — not for coordinating personal help.
+      If you need assistance, go to the
+      <a href="http://localhost:8501" target="_self">Individuals</a> tab.
+    </div>
+
     <div class="hero">
       <div>
         <h1>🚑 Disaster Relief Request Portal</h1>
@@ -278,6 +356,20 @@ HTML_TEMPLATE = """
         <div><strong>Reason:</strong> {{ result.confidence_reasoning }}</div>
       </div>
     {% endif %}
+
+    <div class="site-footer">
+      ReliefMatch ·
+      <a href="http://localhost:8080" target="_self">Home</a>
+      <a href="http://localhost:8501" target="_self">Individuals</a>
+      <a href="http://localhost:5050" target="_self">Organizations</a>
+      <div class="authors">
+        Authors: Aditya Ramana Karthik (155), Divyansh Kaushik (173), Ghanshyam Saraswat (109)
+      </div>
+      <div class="attribution">
+        Property of Aditya Ramana Karthik (155), Divyansh Kaushik (173), and Ghanshyam Saraswat (109),
+        in partial fulfillment of the requirements of HIMSHIKHAR 2026 at IIT Mandi with MASAI SCHOOL.
+      </div>
+    </div>
   </div>
 </body>
 </html>
@@ -495,4 +587,4 @@ app = create_app()
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    app.run(debug=False, host="0.0.0.0", port=5050, use_reloader=False)

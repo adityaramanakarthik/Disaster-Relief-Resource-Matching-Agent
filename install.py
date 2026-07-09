@@ -175,7 +175,7 @@ def main() -> None:
     print("Apps after launch:")
     print("  Landing        http://localhost:8080")
     print("  Individuals    http://localhost:8501")
-    print("  Organizations  http://localhost:5000")
+    print("  Organizations  http://localhost:5050")
 
 
 if __name__ == "__main__":
